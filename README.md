@@ -28,6 +28,8 @@ AI 在提交前按实际求解器自行核对最终输入和生效的模型设�
 
 **提交前先确认计算资源。** AI 会列出执行机器的物理核心数、逻辑线程数、总内存和当前可用内存，给出本次 CPU 数与内存推荐值及依据，等待工程师确认后提交。
 
+Windows 本机的 Abaqus 作业由技能直接调用[提交脚本](scripts/Submit-Abaqus.ps1)。Job 名采用英文字母、数字、下划线或短横线，以英文字母开头。回执引用本次作业的日志，后续工程结果从实际结果文件提取。
+
 **提交 job 默认采用无窗口后台计算。** Windows 用户可以在任务管理器中查看对应求解进程的运行情况、CPU 和内存占用。具体分析步、增量和完成状态可从作业日志查看，提交后会给出作业与日志位置。
 
 **需要打开软件界面或实时可视化时，请单独说明。** 例如“这次请打开界面查看变形”。报告所需的原生云图和动画仍按任务要求导出。
@@ -81,6 +83,8 @@ Research papers primarily come from SCI journals in JCR Q1, with Q2 used only as
 Before submission, the agent checks the selected solver’s final input and active model settings against the agreed plan. It may suggest a separate diagnostic job, such as Abaqus `datacheck`, and runs it only at the engineer’s explicit request.
 
 **Review computing resources before submission.** The agent reports the execution machine's physical cores, logical threads, total RAM, and currently available RAM. It recommends a CPU allocation and memory budget with a brief rationale, then waits for the engineer's confirmation before submitting the job.
+
+For local Windows Abaqus jobs, the agent invokes the [submission script](scripts/Submit-Abaqus.ps1) directly. Job names start with an ASCII letter and may contain ASCII letters, digits, underscores and hyphens. The receipt reports observed job evidence. Engineering results are extracted from the actual result file.
 
 **Jobs are submitted for background calculation without opening a window.** On Windows, Task Manager shows the solver process and its CPU and memory usage. Solver logs provide the analysis step, increment, and completion status. The submission response identifies the job and its log location.
 
