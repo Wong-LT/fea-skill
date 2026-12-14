@@ -36,7 +36,9 @@ Windows 本机的 Abaqus 作业由技能直接调用[提交脚本](scripts/Submi
 
 **需要打开软件界面或实时可视化时，请单独说明。** 例如“这次请打开界面查看变形”。报告所需的原生云图和动画仍按任务要求导出。
 
-### 中断后继续
+### 作业记录与中断续接
+
+AI 按项目或版本维护作业记录。新项目用 `CURRENT_JOB.json` 定位当前任务，`records/<作业名>/` 保存各轮输入依据、回执和报告。达到约定目标并经原生结果确认正常完成后，才写入 `records.md`。工程指标是否达标另列。已有项目沿用原目录。[归档与验收示例](references/作业记录与成功台账.md)
 
 对已有项目说“继续”，AI 根据已确认方案、项目记录、当前进程和日志识别进度。运行中的 job 继续跟踪，完成的 job 进入结果处理；停止的 job 根据原因及可用重启动数据提出续算或重算方案。项目记录保留作业、输入、结果及下一步的位置。
 
@@ -94,7 +96,9 @@ For local Windows Abaqus jobs, the agent invokes the [submission script](scripts
 
 **Explicitly request a visible interface or live visualization when needed.** For example, “Open the interface so I can inspect the deformation.” Native contour plots and animations requested for the report are still exported as planned.
 
-### Resume a project
+### Job records and resuming work
+
+The agent follows the project’s existing layout. In new projects, `CURRENT_JOB.json` points to the current job and `records/<job>/` holds the input references, receipts, and reports for each attempt. A run enters `records.md` once solver logs and results confirm normal termination and the agreed target. Engineering acceptance is recorded separately. [Job records and example](references/作业记录与成功台账.md)
 
 Ask to continue an existing project. The agent uses the confirmed plan, saved project records, current processes, and solver logs to identify progress. Running jobs remain under observation, completed jobs proceed to postprocessing, and stopped jobs are assessed for restart or a new run using the available restart data. The project record identifies the inputs, job, results, and next action.
 
