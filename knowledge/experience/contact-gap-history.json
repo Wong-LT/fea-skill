@@ -1,0 +1,32 @@
+{
+  "applies": "接触约束点间隙与几何外廓可能不同",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "约束点间隙接近零时，节点之间仍可存在重叠。一个加载序列中的最大竖向重叠出现在半载之前。",
+  "id": "contact-gap-history",
+  "kind": "experience",
+  "limits": "竖向距离与法向间隙定义不同。仅有存储帧时不能给出任意时刻的上界。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "圆柱线接触与文献复现 · 用变形几何复查整个接触历程，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/line-contact.md"
+    },
+    {
+      "location": "Contact Formulations in Abaqus/Standard",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactpairform.htm"
+    }
+  ],
+  "summary": "逐帧重建双侧变形轮廓，记录共同坐标范围、距离方向和边间插值。与接触开口量并排比较，报告最大重叠时刻、位置和末态。",
+  "tags": [
+    "赫兹",
+    "COPEN",
+    "小滑移",
+    "几何重叠",
+    "全过程"
+  ],
+  "title": "用变形几何复查整个接触历程",
+  "version": "1"
+}

@@ -1,0 +1,34 @@
+{
+  "applies": "线接触或窄接触带的力学复核",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一个离散方案中反力与接触合力吻合，按显示节点压力积分却偏高逾一成。其他离散方案的三项结果能够对齐。",
+  "id": "contact-pressure-integral",
+  "kind": "experience",
+  "limits": "节点压力曲线未必保留约束力的求积权重。存在摩擦时，沿目标方向的切向贡献也要计入。",
+  "related": [
+    "contact-gap-history"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "圆柱线接触与文献复现 · 分别核对支反力、接触合力与压力积分，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/line-contact.md"
+    },
+    {
+      "location": "The Hertz contact problem",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-hertzcontact.htm"
+    }
+  ],
+  "summary": "先从自由体确定总力、对称倍数和轴向长度。按接触法向与目标方向的投影积分压力。保留求解器接触力的独立求和，并复核端点及积分权重。",
+  "tags": [
+    "赫兹",
+    "接触压力",
+    "CPRESS",
+    "积分",
+    "力平衡"
+  ],
+  "title": "分别核对支反力、接触合力与压力积分",
+  "version": "1"
+}

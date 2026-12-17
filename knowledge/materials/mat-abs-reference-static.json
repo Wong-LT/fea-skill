@@ -1,0 +1,51 @@
+{
+  "applies": "仅在牌号、条件相符时用作静态参考，实际牌号未知时列为假设并检验灵敏度。",
+  "date": "2026-12-17",
+  "files": [],
+  "id": "mat-abs-reference-static",
+  "kind": "materials",
+  "limits": "不是部件许用值。未提供速率相关本构、失效应变或实物跌落极限。",
+  "material": "INEOS Styrolution Terluran GP-22 (ABS)",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Terluran GP-22，第一页 Mechanical Properties，ISO 527",
+      "ref": "https://stavianchem.com/sites/default/files/product-specs/GP22.pdf"
+    },
+    {
+      "location": "INEOS，ABS 产品对照表，Terluran GP-22 行",
+      "ref": "https://www.ineos.com/products/?m=ABS"
+    }
+  ],
+  "status": "静态公开参考，未标定动态响应",
+  "summary": "用具名材料表说明弹性模量与拉伸屈服的出处，展示代理材料如何保留不确定性。",
+  "tags": [
+    "ABS",
+    "代理材料",
+    "静态参考",
+    "跌落",
+    "热塑性塑料"
+  ],
+  "title": "冲击建模中的 ABS 静态参考值",
+  "use_as_allowable": false,
+  "values": [
+    {
+      "condition": "产品表典型试样，该行未单列温度和应变率",
+      "method": "ISO 527",
+      "property": "拉伸模量",
+      "source": 1,
+      "unit": "MPa",
+      "value": 2300
+    },
+    {
+      "condition": "23 °C 产品表试样，冲击速率未标定",
+      "method": "ISO 527",
+      "property": "拉伸屈服应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 45
+    }
+  ],
+  "version": "1"
+}

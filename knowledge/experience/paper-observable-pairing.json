@@ -1,0 +1,34 @@
+{
+  "applies": "比较界面压力及近表层积分点应力",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "线接触基准可接近解析解，文献曲线的局部幅度仍只得到部分复现。改变比较窗口还可能改变排序。",
+  "id": "paper-observable-pairing",
+  "kind": "experience",
+  "limits": "原文图中的近表层量不能直接当作界面节点压力。未复现原算法时只能评价明确的对照量。",
+  "related": [
+    "lit-contact-subsurface"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "圆柱线接触与文献复现 · 按论文真实测量位置比较波动，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/line-contact.md"
+    },
+    {
+      "location": "第 6.2 节，图 10–11，近表层积分点",
+      "ref": "https://doi.org/10.1007/s00466-025-02727-w"
+    }
+  ],
+  "summary": "记录上下体、变量、取样深度和横坐标。按相同节点布局比较阶次，明确滑移形式和积分方式是否同时变化。分开评价中心水平、带宽、峰值和波动幅度，给出核心区和边缘区。",
+  "tags": [
+    "赫兹",
+    "文献复现",
+    "网格失配",
+    "表面压力",
+    "近表层"
+  ],
+  "title": "按论文真实测量位置比较波动",
+  "version": "1"
+}

@@ -1,0 +1,31 @@
+{
+  "applies": "采用允许弹性滑移的切向罚约束",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "在一个算例中，允许弹性滑移减半后工作点刚度变化约一成，首滑位置对后处理阈值也敏感。",
+  "id": "friction-slip-tolerance",
+  "kind": "experience",
+  "limits": "数值容差不能代替实测界面切向刚度。只计算到工作点的对照不支持平台判断。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 将数值滑移容差与事件阈值拆开，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Frictional Behavior，切向刚度与滑移定义",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-friction.htm"
+    }
+  ],
+  "summary": "保持物理摩擦系数不动，仅改变允许弹性滑移。分别按同一固定事件阈值和各自阈值后处理，比较扭转刚度、局部首滑及平台变化。",
+  "tags": [
+    "胀紧套",
+    "弹性滑移",
+    "数值容差",
+    "摩擦"
+  ],
+  "title": "将数值滑移容差与事件阈值拆开",
+  "version": "1"
+}

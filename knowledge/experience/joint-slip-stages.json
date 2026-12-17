@@ -1,0 +1,32 @@
+{
+  "applies": "随扭矩增加的摩擦连接",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "同一加载历程中，局部事件和持续打滑出现在不同阶段。判据窗口的方向和端点会改变首次命中位置。",
+  "id": "joint-slip-stages",
+  "kind": "experience",
+  "limits": "阈值须结合噪声、采样、接触离散和用途确定。平台判据不等同于额定承载能力。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 区分局部滑动与持续打滑，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Frictional Behavior，切向刚度与滑移定义",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-friction.htm"
+    }
+  ],
+  "summary": "预先规定受压掩码、滑移方向、相邻面片和连续样本数。局部事件报告前后帧区间。整体事件另核滑动带连通性、扭矩平台及相对角增长，卸载残角只作辅助证据。",
+  "tags": [
+    "胀紧套",
+    "摩擦",
+    "起滑",
+    "滑移带",
+    "卸载"
+  ],
+  "title": "区分局部滑动与持续打滑",
+  "version": "1"
+}

@@ -1,0 +1,32 @@
+{
+  "applies": "多部位先后接触地面的瞬态问题",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一次单轮先触的跌落在后续另一轮接触时出现更高的板面峰值。另一次质心已经上行，盖板仍对地传力。",
+  "id": "secondary-impact-window",
+  "kind": "experience",
+  "limits": "质心上行不能单独证明全部脱离。延窗末仍在接触时只报告已观察到的峰值。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 用反力和质心速度检查时间窗截断，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "About Output，Explicit 状态文件",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-output.htm"
+    }
+  ],
+  "summary": "同时查看分部接触、地面力、质心速度和目标响应。若仍在下降、持续接触或峰值靠近终点，保留统一短窗，另列延长窗口及结束时状态。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "二次碰撞",
+    "回弹",
+    "时间窗"
+  ],
+  "title": "用反力和质心速度检查时间窗截断",
+  "version": "1"
+}

@@ -1,0 +1,32 @@
+{
+  "applies": "顺序紧固中未加载的紧固件可能悬空",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "相邻螺栓先紧导致另一头部留隙。就位过渡消除了该次切换的奇异运动。",
+  "id": "bolt-seating-before-release",
+  "kind": "experience",
+  "limits": "每处空程应独立测量。不能沿用其他螺栓的位移量，也不能用强制绑定掩盖间隙。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 从位移控制切换前先确认头下就位，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Creating and editing bolt loads",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-advboltloadscreate.htm"
+    }
+  ],
+  "summary": "切换到力控制前检查头下最小开口、受压面积、当前轴力及自由度。如真实装配允许，先以可追踪的位移闭合空程，再确认轴力建立并切换。",
+  "tags": [
+    "胀紧套",
+    "螺栓",
+    "预紧截面",
+    "就位",
+    "间隙"
+  ],
+  "title": "从位移控制切换前先确认头下就位",
+  "version": "1"
+}

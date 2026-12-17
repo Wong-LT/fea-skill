@@ -1,0 +1,31 @@
+{
+  "applies": "三维实体梁与梁理论比较端部挠度",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "同一位置的两级位移差小于千分之一。端面中心与全场最低点仍有差别，梁理论能独立检查方向和量级。",
+  "id": "cantilever-tip-location",
+  "kind": "experience",
+  "limits": "两级变化仅支持这个位移指标。固定端局部应力需要另设路径和加密对照。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "悬臂梁 · 跨网格比较同一个自由端测点，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    },
+    {
+      "location": "Mesh convergence",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "用几何位置和方向定义端面中心。每级网格按坐标重新定位，若中心不在节点上，记录所在单元与插值方法。把中心值、端面均值和全场极值分栏，极值另给位置与时刻。",
+  "tags": [
+    "悬臂梁",
+    "挠度",
+    "自由端",
+    "网格敏感性"
+  ],
+  "title": "跨网格比较同一个自由端测点",
+  "version": "1"
+}

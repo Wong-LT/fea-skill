@@ -1,0 +1,31 @@
+{
+  "applies": "多个预紧截面通过共同压环耦合",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次全值交叉紧固后仍存在明显的轴力离散，后续分轮复查使范围收窄。",
+  "id": "bolt-retained-force",
+  "kind": "experience",
+  "limits": "等效轴力控制不能证明实物达到指定拧紧扭矩，也不能规定通用复紧轮数。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 交叉紧固要记录每轮留存轴力，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Creating and editing bolt loads",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-advboltloadscreate.htm"
+    }
+  ],
+  "summary": "按顺序记录各钉加载、锁定、相邻钉加载后的剩余轴力。每轮报告极差、最小值、位置和调整量。对照同步预紧时保留同一测量零点。",
+  "tags": [
+    "胀紧套",
+    "交叉预紧",
+    "复紧",
+    "锁定"
+  ],
+  "title": "交叉紧固要记录每轮留存轴力",
+  "version": "1"
+}

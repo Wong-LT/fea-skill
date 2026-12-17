@@ -1,0 +1,32 @@
+{
+  "applies": "无初始转动、匀重力、截去自由飞行段的短时跌落",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一个倾斜壳边的首触明显晚于自由飞行估计。校准有效接触位置后，分面力和总反力的首次响应与预期一致。",
+  "id": "effective-impact-gap",
+  "kind": "experience",
+  "limits": "数值接触边补偿只适用于已核对的姿态、网格和算法。保留真实落高与速度，不能以平移消除真实干涉。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 由首个反力样点复查有效落距，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Control of Contact Thickness Reduction Checks",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactcontrolsassign.htm"
+    }
+  ],
+  "summary": "以向下为正，由 s = v₀t + gt²/2 反推接触前行程。记录首个超阈值样本和前一样本，比较名义外表面、壳偏置和有效接触厚度。先用短段复验。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "壳边缘",
+    "有效间隙",
+    "首触"
+  ],
+  "title": "由首个反力样点复查有效落距",
+  "version": "1"
+}

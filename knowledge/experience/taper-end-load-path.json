@@ -1,0 +1,31 @@
+{
+  "applies": "靠轴向夹紧转化为径向压力的锥面连接",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一组装配初始位置让端面承担九成以上预紧力。对照间距后传力路径改变，即使螺栓目标轴力相同。",
+  "id": "taper-end-load-path",
+  "kind": "experience",
+  "limits": "装配文件的相对位置不等于实物自由间距。间距方案需由图纸或实测核对。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 先查预紧力是否绕过了锥面，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Creating and editing bolt loads",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-t-advboltloadscreate.htm"
+    }
+  ],
+  "summary": "从装配图区分自由位置、安装行程和锁紧位置。逐级列出总螺栓轴力、端面分力、锥面轴向分力及轴侧面压，并用力平衡闭合。",
+  "tags": [
+    "胀紧套",
+    "轴毂",
+    "预紧",
+    "端面间距"
+  ],
+  "title": "先查预紧力是否绕过了锥面",
+  "version": "1"
+}

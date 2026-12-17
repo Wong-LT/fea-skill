@@ -1,0 +1,34 @@
+{
+  "applies": "载荷从刚性部件传至薄壁槽座",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "集中与分布传力得到相近的整机冲量，局部响应却明显不同。改变数值控制后，两种支承的差异也发生变化。",
+  "id": "mount-footprint-sensitivity",
+  "kind": "experience",
+  "limits": "分布耦合的范围和自由度要由实物支持。人工能降低不能代替准确性证明，部件内能与整机入射能是不同分母。",
+  "related": [
+    "mat-abs-reference-static"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 用载荷作用面积检验支承简化，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Enhanced Hourglass Control Approach",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEELMRefMap/simaelm-c-sectioncontrol.htm"
+    }
+  ],
+  "summary": "保持接触几何、质量与载荷不变，分别改变支承传力面积、数值控制和局部网格。比较整体冲量、部件能量及板区峰值。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "电机座",
+    "传力面积",
+    "人工能"
+  ],
+  "title": "用载荷作用面积检验支承简化",
+  "version": "1"
+}

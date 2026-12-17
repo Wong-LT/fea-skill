@@ -1,0 +1,31 @@
+{
+  "applies": "孔壁与承压锥面相交或剩余韧带很薄",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "孔口几何改变时，整体工作角和平台的变化远小于局部应力变化。",
+  "id": "cone-hole-idealization",
+  "kind": "experience",
+  "limits": "两种近似接近不代表已还原真实孔形。螺纹、倒角和垫圈仍需按目标核实。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 开孔接近锥面时单独检查简化影响，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Mesh convergence",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "把孔口与承压面的交线列为保护特征。用局部几何对照比较有效承压面积、孔口峰值、工作角和平台扭矩，记录两版都省略的细节。",
+  "tags": [
+    "胀紧套",
+    "孔口",
+    "锥面",
+    "几何简化"
+  ],
+  "title": "开孔接近锥面时单独检查简化影响",
+  "version": "1"
+}

@@ -1,0 +1,35 @@
+{
+  "applies": "显式冲击及短脉冲结果提取",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一个网格对照中，冲量变化不到千分之一，板区平均峰值变化约百分之一，原始力峰变化超过两成。",
+  "id": "impact-peak-vs-impulse",
+  "kind": "experience",
+  "limits": "原始尖峰对柔度、接触参数和求解步敏感。滤波需注明窗宽及边界处理，不能将滤波结果冒充原始峰。",
+  "related": [
+    "secondary-impact-window"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 分开验证冲量、窄力峰和测区响应，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Total Energy Output，ALLIE、ALLAE、ETOTAL",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-exp-totalenergyoutput.htm"
+    }
+  ],
+  "summary": "逐增量积分实际反力时间戳，计入重力冲量，与运动质量的动量变化核对。分列峰宽、原始峰与固定物理窗均值峰。移动平均后重新扫描所有测区。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "冲量",
+    "峰值",
+    "采样",
+    "能量"
+  ],
+  "title": "分开验证冲量、窄力峰和测区响应",
+  "version": "1"
+}

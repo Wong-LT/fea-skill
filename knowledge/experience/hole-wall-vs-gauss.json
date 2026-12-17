@@ -1,0 +1,34 @@
+{
+  "applies": "二维光滑圆孔、连续材料与可外推的等参单元",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "细化后首排积分点靠近孔壁，其峰值与孔壁外推值可向相反方向变化。",
+  "id": "hole-wall-vs-gauss",
+  "kind": "experience",
+  "limits": "外推公式与单元积分格式有关。材料界面、尖角和真实不连续处不得跨界平滑。",
+  "related": [
+    "hole-nominal-stress"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "开孔平板 · 把孔壁峰值与邻近积分点分开，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/perforated-plate.md"
+    },
+    {
+      "location": "Mesh convergence",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "固定孔壁角度、载荷轴和应力分量。在统一基底下外推张量至孔壁，再向局部切向投影。首排积分点单列其到壁距离，保留未平均值。",
+  "tags": [
+    "开孔板",
+    "孔壁",
+    "外推",
+    "积分点",
+    "环向应力"
+  ],
+  "title": "把孔壁峰值与邻近积分点分开",
+  "version": "1"
+}

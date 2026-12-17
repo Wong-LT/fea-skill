@@ -18,6 +18,12 @@
 
 工程师版 Word 结果报告采用 GB/T 7713.3—2014 附录 E 的中文字体与字号。报告先回答用户关心的问题，再用相关结果对照解释结论，最后说明当前不足。展望仅供参考，建议工程师读完后自行撰写。[结果报告模板](assets/FEA结果报告模板.docx) · [图表与排版约定](references/工程结果报告与Word排版.md)
 
+### 有限元分析经验库
+
+[浏览 35 条分析经验](docs/experience/README.md) · [数据索引](knowledge/index.json)
+
+涵盖悬臂梁、开孔平板、圆柱线接触、胀紧套和机器人跌落。各条列出检查方法、证据和适用边界。
+
 ### 文献如何进入方案
 
 每个项目的预览都呈现“问题 → 检索 → 适用性比较 → 建模选择 → 验证”。AI 从已有资料和可靠来源查找依据，说明材料、工况及边界条件与当前项目的关系，再给出拟采用的方法与验证计划。依据摘要保留原文链接或 DOI、实际阅读范围和待补信息，便于工程师核对。常规分析可以复用适用的已知依据，复杂问题按缺口深入检索。
@@ -77,6 +83,12 @@ Engineers can choose tools for individual stages. Simple geometry and small veri
 The project file defines the model scope, operating conditions, and questions the report should answer. In this design, the FEA workflow uses the same specification to build and mesh the model, run the analysis, and extract the requested results for the report. Before the run, engineers can review the model choices, output requests, and planned native figures. After the direct answers, Abaqus reports present native contour plots and deformation animations exported from the ODB. Derived curves and statistics follow where they help explain the results.
 
 The Word template follows Appendix E of GB/T 7713.3-2014 for Chinese fonts and type sizes. The report answers the engineer’s questions first, compares relevant results to explain the findings, and identifies current limitations. Suggested directions are optional. Engineers are encouraged to write their own outlook after reading the report. [Word template](assets/FEA结果报告模板.docx) · [Report and layout guide](references/工程结果报告与Word排版.md)
+
+### Field notes for finite element analysis
+
+[Browse 35 notes in Chinese](docs/experience/README.md) · [JSON index](knowledge/index.json)
+
+Five topics cover cantilever bending, plates with a hole, cylinder contact, shaft–hub locking assemblies, and robot drop impacts. Each note states the check, the evidence, and the limits of the observation.
 
 ### How evidence informs the plan
 

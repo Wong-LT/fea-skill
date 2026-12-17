@@ -1,0 +1,33 @@
+{
+  "applies": "压力传递与局部强度同时受关注",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "两级网格的平均面压变化很小，孔边峰值却变为原来的两倍以上。",
+  "id": "assembly-local-mesh",
+  "kind": "experience",
+  "limits": "平均量稳定只支持该平均量。局部值若仍随细化增长，应保留未判定并核查奇异性。",
+  "related": [
+    "fastener-mesh-transfer"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 平均面压与孔边热点分别验收，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Mesh convergence",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "用同一接触面积定义比较均压，另在同一物理位置比较孔边积分点、固定距离路径及高值区范围。标出绑定边界、尖角和峰位迁移。",
+  "tags": [
+    "胀紧套",
+    "平均面压",
+    "孔边应力",
+    "网格敏感性"
+  ],
+  "title": "平均面压与孔边热点分别验收",
+  "version": "1"
+}

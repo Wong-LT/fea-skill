@@ -1,0 +1,32 @@
+{
+  "applies": "实体固支端只有平动自由度",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "两级约束节点数不同，按力臂合成的支承矩均能平衡外力矩。",
+  "id": "solid-support-resultant",
+  "kind": "experience",
+  "limits": "存在独立力偶时还须计入力偶。大变形要统一构形，参考点与从属节点不能重复计数。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "悬臂梁 · 从实体支承节点恢复合力矩，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "选定矩心 O 和统一坐标系，对支承的唯一节点求和。合力为 ΣRFᵢ，合矩为 Σ[(rᵢ−rO)×RFᵢ]。用同一矩心计算外载力矩，逐帧核对三个分量与符号。",
+  "tags": [
+    "悬臂梁",
+    "反力矩",
+    "RF",
+    "叉积",
+    "力矩平衡"
+  ],
+  "title": "从实体支承节点恢复合力矩",
+  "version": "1"
+}

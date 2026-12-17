@@ -1,0 +1,31 @@
+{
+  "applies": "缺少台架标定的扭矩传递分析",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "两类扰动都改变了参照扭矩的可达性。即使达到同一个参考值，各自载荷路径仍需复查。",
+  "id": "joint-friction-preload",
+  "kind": "experience",
+  "limits": "区分目录工作值、最大列值、模型平台和实测滑移点。不能反调参数后把目录值当独立验证。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 摩擦与预紧力分别做单因素对照，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Frictional Behavior，切向刚度与滑移定义",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-friction.htm"
+    }
+  ],
+  "summary": "以已核定的装配几何为基准，先单独扰动指定界面的摩擦，再单独改变保留轴力。对齐锁紧状态与驱动控制，比较压力、扭矩和相对角。",
+  "tags": [
+    "胀紧套",
+    "摩擦系数",
+    "预紧力",
+    "参数敏感性"
+  ],
+  "title": "摩擦与预紧力分别做单因素对照",
+  "version": "1"
+}

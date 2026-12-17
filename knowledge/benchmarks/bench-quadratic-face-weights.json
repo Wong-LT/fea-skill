@@ -1,0 +1,41 @@
+{
+  "applies": "仿射平面八节点二次四边形，常方向均布牵引。",
+  "date": "2026-12-17",
+  "expected": {
+    "corner_force_each": -0.08333333333333333,
+    "force_sum": 1,
+    "midside_force_each": 0.3333333333333333,
+    "moment_about_center": 0,
+    "virtual_work": 1.3333333333333333
+  },
+  "files": [],
+  "id": "bench-quadratic-face-weights",
+  "inputs": {
+    "corner_count": 4,
+    "corner_virtual_displacement": 0,
+    "midside_count": 4,
+    "midside_virtual_displacement": 1,
+    "total_normal_force": 1
+  },
+  "kind": "benchmarks",
+  "limits": "无量纲教学算术校验，不是新的求解器试验。曲面和非仿射映射需显式积分面积雅可比。",
+  "method": "在母域 [−1,1]² 对每个形函数积分再除以 4。对称点的矩抵消。用角点零位移、边中点单位虚位移验证虚功。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "平面八节点面的一致载荷手算",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    }
+  ],
+  "status": "解析积分及独立高斯求积复算。虚功不含线性加载的 1/2 系数。",
+  "summary": "用合力、力矩和非均匀虚位移检查均布牵引的等效节点力。",
+  "tags": [
+    "悬臂梁",
+    "一致节点力",
+    "二次面",
+    "虚功"
+  ],
+  "title": "平面八节点面的一致载荷手算",
+  "version": "1"
+}

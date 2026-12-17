@@ -1,0 +1,31 @@
+{
+  "applies": "按论文指定横坐标和取样位置重建比较量。",
+  "author": "Indrajeet Sahu, Nik Petrinic",
+  "date": "2026-12-17",
+  "doi": "10.1007/s00466-025-02727-w",
+  "files": [],
+  "id": "lit-contact-subsurface",
+  "integrity": "已核对出版方题名、作者、年份、DOI 与取样说明。证据范围限指定段落，未穷尽独立更正与撤稿数据库。",
+  "kind": "literature",
+  "limits": "原作者采用特定接触算法。换用其他实现后须报告相同量和仍未复现的部分。",
+  "read_scope": "Computational Mechanics 77，正文第 6.2 节和图 10、11，赫兹接触对照部分。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "第 6.2 节，图 10–11，近表层积分点",
+      "ref": "https://doi.org/10.1007/s00466-025-02727-w"
+    }
+  ],
+  "summary": "赫兹算例按近表层积分点比较不同离散的接触区波动。",
+  "tags": [
+    "接触",
+    "赫兹",
+    "文献复现",
+    "近表层",
+    "单元阶次"
+  ],
+  "title": "Unbiased higher-order frictional contact using midplane and patch based segment-to-segment penalty method",
+  "version": "1",
+  "year": "2026"
+}

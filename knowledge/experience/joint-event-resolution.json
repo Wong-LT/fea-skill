@@ -1,0 +1,33 @@
+{
+  "applies": "同一曲线既要定位首次事件又要比较平台水平",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "平台峰值对减步不敏感时，早期起滑的首个合格区间仍受取样影响。",
+  "id": "joint-event-resolution",
+  "kind": "experience",
+  "limits": "只增加输出不能弥补过大的求解增量。只减步而不保存关键时段也可能错过事件。",
+  "related": [
+    "joint-slip-stages"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 起滑与扭矩平台分别安排采样，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "在起滑前后局部减小加载增量，保存判据需要的连续帧。再独立收紧平台段步长。固定取值阈值和物理窗口，注明是否用插值。",
+  "tags": [
+    "胀紧套",
+    "起滑",
+    "时间分辨率",
+    "采样"
+  ],
+  "title": "起滑与扭矩平台分别安排采样",
+  "version": "1"
+}

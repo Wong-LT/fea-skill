@@ -1,0 +1,32 @@
+{
+  "applies": "装配含合并零件、开口曲面或简化电子件",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "仅统计有效实体时遗漏了车轮外廓，整机宽度和着地部位随之改变。",
+  "id": "assembly-open-shells",
+  "kind": "experience",
+  "limits": "开放壳可以辅助定位。直接赋实体材料、合并真实接触面或凭显示三角片判断厚度均需额外证据。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 把开放曲面纳入首触外廓检查，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "About General Contact in Abaqus/Explicit",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactgeneral.htm"
+    }
+  ],
+  "summary": "核对实体、曲面及未归属的面。沿各个落向对完整几何作投影，识别首触与次触候选。分别对照尺寸图、零件外形和质量分配。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "开放壳",
+    "STEP",
+    "几何"
+  ],
+  "title": "把开放曲面纳入首触外廓检查",
+  "version": "1"
+}

@@ -1,0 +1,31 @@
+{
+  "applies": "用远端驱动角评估轴毂连接刚度",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "端部转角中含有可观的轴段扭转。按总扭矩和按锁紧后新增扭矩比较，得到的方案差异也会改变。",
+  "id": "joint-gauge-rotation",
+  "kind": "experience",
+  "limits": "自由段公式限线弹性均匀圆轴。拟合须解释权重、截面翘曲及转角展开方式。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 把连接转角与自由轴段扭转分开，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Conventions，单位与转动",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMODRefMap/simamod-c-conventions.htm"
+    }
+  ],
+  "summary": "在连接区两侧固定量测截面，去掉平移后分别拟合绕共同轴线的转角。记录锁紧后的初始角和保持力矩。以同一参考点定义 ΔT/Δθ，角度用弧度，另核自由段的 TL/(GJ)。",
+  "tags": [
+    "胀紧套",
+    "扭转刚度",
+    "近场转角",
+    "零点"
+  ],
+  "title": "把连接转角与自由轴段扭转分开",
+  "version": "1"
+}

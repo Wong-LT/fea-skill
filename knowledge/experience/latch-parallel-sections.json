@@ -1,0 +1,32 @@
+{
+  "applies": "扣件有错开的支承、侧向限位或多个舌片",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "首次简化漏掉侧向限位，恢复后一个中央搭接量的最小值由负变正。另一个扣件的瞬时投影仍会变号。",
+  "id": "latch-parallel-sections",
+  "kind": "experience",
+  "limits": "负投影单独不能证明脱扣。判断接触时应查实际面法向和最近点，不能把测点投影当作穿透。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 用不同截面复核卡扣的保持路径，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "About General Contact in Abaqus/Explicit",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactgeneral.htm"
+    }
+  ],
+  "summary": "同时切过中指、两侧挡耳和台阶。按随动坐标跟踪搭接、侧移和出口方向，分别检查裙扣、盖扣及邻近零件。结合接触力和变形外形判断。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "卡扣",
+    "挡耳",
+    "投影搭接"
+  ],
+  "title": "用不同截面复核卡扣的保持路径",
+  "version": "1"
+}

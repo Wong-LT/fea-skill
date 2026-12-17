@@ -1,0 +1,36 @@
+{
+  "applies": "批处理读取历史量、场量或导出图件",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次字段属性异常未反映到进程返回码。另一次复核将能量通道数误作接触通道数。分开计数与逐时求和后才完成核对。",
+  "id": "result-channel-contract",
+  "kind": "experience",
+  "limits": "输出缺失不得补零。只有源结果含有可恢复数据时才可单独重读，确实缺少必要采样时应评估补算。",
+  "related": [
+    "numeric-export-tolerance"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 检查后处理的实际变量与分组覆盖，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "按步骤、区域、物理量、分量和时钟建立预期清单。检查退出码、异常流、帧数、非空量和产物读回。分部能量按构件分组，接触力按接触面与方向分组，另与总反力对照。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "ODB",
+    "接触力",
+    "CFN",
+    "后处理",
+    "退出码"
+  ],
+  "title": "检查后处理的实际变量与分组覆盖",
+  "version": "1"
+}

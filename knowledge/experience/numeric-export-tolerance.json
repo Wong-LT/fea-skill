@@ -1,0 +1,32 @@
+{
+  "applies": "数值后处理与多语言脚本交接",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次提取先因极小残量与零严格比较失败，再因标量类型异常中断。修复读取与写出后可复用原结果。",
+  "id": "numeric-export-tolerance",
+  "kind": "experience",
+  "limits": "类型转换不会提高源数据精度。绝对容差应结合量纲和测量分辨率确定。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "悬臂梁 · 近零值和序列化要分别检查，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "为近零量指定有单位的绝对误差尺度。写出前转换数组标量为可序列化数值，并单独检查非有限值。重新打开导出件，对照行数、极值位置和单位。",
+  "tags": [
+    "悬臂梁",
+    "浮点",
+    "绝对误差",
+    "数据导出",
+    "JSON"
+  ],
+  "title": "近零值和序列化要分别检查",
+  "version": "1"
+}

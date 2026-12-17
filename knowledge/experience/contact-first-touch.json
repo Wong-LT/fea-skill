@@ -1,0 +1,31 @@
+{
+  "applies": "相切面尚无接触面积，加载体在法向上可能自由运动",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次相切算例在首增量反复失败。只改变接触离散后实现了载荷传递，未增加预压力。",
+  "id": "contact-first-touch",
+  "kind": "experience",
+  "limits": "通过载荷检查不能证明局部压力足够准确。存在真实装配间隙时应按就位过程处理。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "圆柱线接触与文献复现 · 初始相切时先检查约束是否建立，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/line-contact.md"
+    },
+    {
+      "location": "Contact Formulations in Abaqus/Standard",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactpairform.htm"
+    }
+  ],
+  "summary": "结合首个失败增量的奇异自由度，查初始间隙、法向、候选面和约束离散。保持真实支承与载荷，另建单因素离散对照。确认合力传递后再查压力形状。",
+  "tags": [
+    "赫兹",
+    "相切",
+    "接触初始化",
+    "刚体运动"
+  ],
+  "title": "初始相切时先检查约束是否建立",
+  "version": "1"
+}

@@ -1,0 +1,32 @@
+{
+  "applies": "等厚、宽度 W、中心孔径 d 的单孔直条受轴向拉力 P",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "同一组数值按两种名义应力换算后恢复为同一个孔壁峰值。",
+  "id": "hole-nominal-stress",
+  "kind": "experience",
+  "limits": "无限板的解析极限不能直接代替有限宽条带。偏孔、多孔、变厚和弯曲应重新定义净截面。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "开孔平板 · 先分清毛截面与净截面基准，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/perforated-plate.md"
+    },
+    {
+      "location": "中央圆孔条带的应力基准，表 XII 与 XIV",
+      "ref": "https://doi.org/10.1098/rsta.1930.0002"
+    }
+  ],
+  "summary": "先写出名义应力 P/(Wt) 和 P/[(W−d)t]。同一孔壁峰值下，K净 = (1−d/W) K毛。引用表格前核实其归一化方式及径宽比定义。",
+  "tags": [
+    "开孔板",
+    "孔边应力",
+    "应力集中系数",
+    "毛截面",
+    "净截面"
+  ],
+  "title": "先分清毛截面与净截面基准",
+  "version": "1"
+}

@@ -1,0 +1,33 @@
+{
+  "applies": "本机后台运行的求解器和后处理进程",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "分层采样能把启动、稳定计算和收尾分开。异常条件可用模拟序列检查持续时间及恢复逻辑。",
+  "id": "job-identity-monitoring",
+  "kind": "experience",
+  "limits": "观察峰值可能漏掉瞬态，共享页也可能重复计数。短暂无日志不能单独判停。停止前须有授权、持续触发证据与二次身份核验。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 分开监控作业身份、资源与求解进度，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Managing Memory and Disk Resources",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXCRefMap/simaexc-c-memory.htm"
+    }
+  ],
+  "summary": "用作业目录、启动回执、进程创建时间和父子关系共同定位。按阶段采样主机余量、进程组工作集、工作盘和临时区。按状态文件实际推进量更新耗时预估，收尾另查终态和可读结果。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "资源监控",
+    "进度",
+    "显式",
+    "求解器"
+  ],
+  "title": "分开监控作业身份、资源与求解进度",
+  "version": "1"
+}

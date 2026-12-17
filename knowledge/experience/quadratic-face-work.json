@@ -1,0 +1,34 @@
+{
+  "applies": "八节点平面四边形、仿射几何映射、均匀牵引",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "权重之和恰好为 A。按位移与一致节点力复算的逐帧功与原生外力功吻合。",
+  "id": "quadratic-face-work",
+  "kind": "experience",
+  "limits": "等权分摊可能给对总力却给错功。曲面、畸变或非均布载荷要重新积分，非线性路径要积累增量功。",
+  "related": [
+    "bench-quadratic-face-weights"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "悬臂梁 · 用一致节点力复算均布牵引做功，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    },
+    {
+      "location": "平面八节点面的一致载荷手算",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/cantilever.md"
+    }
+  ],
+  "summary": "积分形函数并按全局节点合并。面积 A 的单面每个角点权重为 −A/12，每个边中点为 A/3。线性比例加载从零开始时，终态外力功为 ½Σ(Fᵢ·uᵢ)。",
+  "tags": [
+    "悬臂梁",
+    "外力功",
+    "二次面",
+    "ALLWK",
+    "形函数"
+  ],
+  "title": "用一致节点力复算均布牵引做功",
+  "version": "1"
+}

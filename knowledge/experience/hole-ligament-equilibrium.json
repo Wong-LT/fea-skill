@@ -1,0 +1,31 @@
+{
+  "applies": "最窄截面被孔洞分成多段",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "独立积分左右韧带后，合力与单侧节点内力和外载相符。跨孔插值会引入虚构的承载面积。",
+  "id": "hole-ligament-equilibrium",
+  "kind": "experience",
+  "limits": "对侧切面仅用作反号复核。有体力、惯性或分布支承时也须纳入自由体。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "开孔平板 · 对有孔截面按实体区间积分，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/perforated-plate.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "只取切面一侧的自由体，注明外法向。逐段积分应力张量与法向的乘积，二维模型计入厚度。各段分列后再与同侧单元节点力和端部载荷核对。",
+  "tags": [
+    "开孔板",
+    "韧带",
+    "截面平衡",
+    "自由体"
+  ],
+  "title": "对有孔截面按实体区间积分",
+  "version": "1"
+}

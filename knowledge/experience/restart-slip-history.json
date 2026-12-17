@@ -1,0 +1,33 @@
+{
+  "applies": "摩擦平台后释放驱动或切换控制方式",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次直接释放未能完成，沿获准的短回退路径卸载成功。后处理若从子作业首帧归零，会漏掉此前滑移，即使转角曲线连续。",
+  "id": "restart-slip-history",
+  "kind": "experience",
+  "limits": "回退会改变路径，须单独标识。先辨明变量是总量还是增量，不能重复累加已含前史的量。",
+  "related": [
+    "joint-slip-stages"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 卸载重启动要延续滑移历史，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Restarting an Analysis",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEANLRefMap/simaanl-c-restart.htm"
+    }
+  ],
+  "summary": "保存锁紧零点与最后接受状态。重启动前核对父步、增量和接口标识。按同一基底拼接有符号相对滑移，去重接缝帧。区分净滑移和逐段绝对路程。",
+  "tags": [
+    "胀紧套",
+    "重启动",
+    "卸载",
+    "累计滑移"
+  ],
+  "title": "卸载重启动要延续滑移历史",
+  "version": "1"
+}

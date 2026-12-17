@@ -1,0 +1,31 @@
+{
+  "applies": "孔壁以等效锚固或绑定方式向紧固件传力",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "只改紧固件一侧的离散也能改变压环旧热点数值并使最大位置迁移。",
+  "id": "fastener-mesh-transfer",
+  "kind": "experience",
+  "limits": "若头部也同步加密，不能把全部变化归因于锚固段。无真实螺纹时无法据此评定牙根。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "胀紧套轴毂连接 · 排查锚固侧网格对被连接件的影响，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/locking-assembly.md"
+    },
+    {
+      "location": "Mesh convergence",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "保持受力环网格不动，单独改变锚固段的周向与轴向分辨率。对照原热点、当前全域峰值及其距离，跟踪周边内力分配。",
+  "tags": [
+    "胀紧套",
+    "紧固件",
+    "绑定",
+    "载荷传递"
+  ],
+  "title": "排查锚固侧网格对被连接件的影响",
+  "version": "1"
+}

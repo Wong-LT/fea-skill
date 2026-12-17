@@ -1,0 +1,32 @@
+{
+  "applies": "标量场批量导出与单点读取不一致",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "曾有一列内力数值与坐标列相同。改用同步复制后，重复导出与力平衡均通过。",
+  "id": "bulk-result-identity",
+  "kind": "experience",
+  "limits": "未隔离底层原因。先核对变量位置、数据类型和对象生命周期，不把某次异常归结为通用软件缺陷。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "开孔平板 · 用自由体定位看似合理的错列数据，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/perforated-plate.md"
+    },
+    {
+      "location": "Requesting Output to the Output Database",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEOUTRefMap/simaout-c-dboutput-requestingoutput-odb.htm"
+    }
+  ],
+  "summary": "按实例、单元、节点、位置和帧共同定位，先独立读取一个已知点。批量读取时保留字段和数据块引用，同步复制标签与数值。对照截面合力，再重复导出。",
+  "tags": [
+    "开孔板",
+    "NFORC",
+    "COORD",
+    "批量读取",
+    "后处理"
+  ],
+  "title": "用自由体定位看似合理的错列数据",
+  "version": "1"
+}

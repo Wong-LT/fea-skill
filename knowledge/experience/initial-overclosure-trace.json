@@ -1,0 +1,33 @@
+{
+  "applies": "含多件广义接触的装配",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "C",
+  "grade_basis": "一次检查已正常结束，但自动调整后仍有面相交。还原开口和调整简化筋形后，后续检查未出现初始移点。",
+  "id": "initial-overclosure-trace",
+  "kind": "experience",
+  "limits": "数值检查完成只表明所查阶段结束。真实装配过盈应单独建模，不能为了消警把它删掉。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "机器人跌落 · 输入检查结束后还要查几何调整，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/drop-impact.md"
+    },
+    {
+      "location": "Control of Contact Thickness Reduction Checks",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEITNRefMap/simaitn-c-contactcontrolsassign.htm"
+    }
+  ],
+  "summary": "分别读取初始过闭合、自动移点、残余相交和共面集合。把异常节点映射回截面，与真实间隙及网格尺度比较，修复几何后核对首帧速度和初始能量。",
+  "tags": [
+    "机器人",
+    "跌落",
+    "初始穿透",
+    "Data",
+    "Check",
+    "接触"
+  ],
+  "title": "输入检查结束后还要查几何调整",
+  "version": "1"
+}

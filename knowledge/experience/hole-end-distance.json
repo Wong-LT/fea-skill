@@ -1,0 +1,31 @@
+{
+  "applies": "判断远端加载是否影响孔边场",
+  "date": "2026-12-17",
+  "files": [],
+  "grade": "B",
+  "grade_basis": "一组成对计算中，延长端距的影响远小于孔区网格变化，有限宽效应仍可辨识。",
+  "id": "hole-end-distance",
+  "kind": "experience",
+  "limits": "该结果不能外推至短板、夹持边界或偏载。定端位移时须先保证远场应力可比。",
+  "related": [],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "开孔平板 · 单独检验加载端距离，数值观察及边界",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/perforated-plate.md"
+    },
+    {
+      "location": "中央圆孔条带的应力基准，表 XII 与 XIV",
+      "ref": "https://doi.org/10.1098/rsta.1930.0002"
+    }
+  ],
+  "summary": "保持板宽、孔径、厚度、应力基准及孔周网格相同，只在远端延长板材。比较固定角度孔壁曲线和截面结果，再与网格变化量比较。",
+  "tags": [
+    "开孔板",
+    "端部效应",
+    "有限宽度",
+    "边界敏感性"
+  ],
+  "title": "单独检验加载端距离",
+  "version": "1"
+}

@@ -1,0 +1,742 @@
+{
+  "edition": "2026.12.17.1",
+  "records": [
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-contact-subsurface",
+      "kind": "literature",
+      "path": "literature/lit-contact-subsurface.json",
+      "related": [],
+      "sha256": "48290036876a66b74c9114f07ac66f6cf86d934656f994d63fb7f5d244878414",
+      "summary": "赫兹算例按近表层积分点比较不同离散的接触区波动。",
+      "tags": [
+        "接触",
+        "赫兹",
+        "文献复现",
+        "近表层",
+        "单元阶次"
+      ],
+      "title": "Unbiased higher-order frictional contact using midplane and patch based segment-to-segment penalty method",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "mat-abs-reference-static",
+      "kind": "materials",
+      "path": "materials/mat-abs-reference-static.json",
+      "related": [],
+      "sha256": "a3136b8fd061066e5161f42423833b1c2af37e7020065d6e6575f5f47b130db7",
+      "summary": "用具名材料表说明弹性模量与拉伸屈服的出处，展示代理材料如何保留不确定性。",
+      "tags": [
+        "ABS",
+        "代理材料",
+        "静态参考",
+        "跌落",
+        "热塑性塑料"
+      ],
+      "title": "冲击建模中的 ABS 静态参考值",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "assembly-local-mesh",
+      "kind": "experience",
+      "path": "experience/assembly-local-mesh.json",
+      "related": [
+        "fastener-mesh-transfer"
+      ],
+      "sha256": "5d5fab8f501cd42c5473a9691086368c9c05e450c8a3eceaf8d8a31aa713bb89",
+      "summary": "用同一接触面积定义比较均压，另在同一物理位置比较孔边积分点、固定距离路径及高值区范围。标出绑定边界、尖角和峰位迁移。",
+      "tags": [
+        "胀紧套",
+        "平均面压",
+        "孔边应力",
+        "网格敏感性"
+      ],
+      "title": "平均面压与孔边热点分别验收",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "assembly-open-shells",
+      "kind": "experience",
+      "path": "experience/assembly-open-shells.json",
+      "related": [],
+      "sha256": "1ff3b1efdfaefe868002f71f7417e76cad043aeeb38e069b9311f8ec7e651afa",
+      "summary": "核对实体、曲面及未归属的面。沿各个落向对完整几何作投影，识别首触与次触候选。分别对照尺寸图、零件外形和质量分配。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "开放壳",
+        "STEP",
+        "几何"
+      ],
+      "title": "把开放曲面纳入首触外廓检查",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "bolt-retained-force",
+      "kind": "experience",
+      "path": "experience/bolt-retained-force.json",
+      "related": [],
+      "sha256": "3cafaf55a93f737da33320533bc69b370b9227daf8c0c8df3c11b09e49765ce2",
+      "summary": "按顺序记录各钉加载、锁定、相邻钉加载后的剩余轴力。每轮报告极差、最小值、位置和调整量。对照同步预紧时保留同一测量零点。",
+      "tags": [
+        "胀紧套",
+        "交叉预紧",
+        "复紧",
+        "锁定"
+      ],
+      "title": "交叉紧固要记录每轮留存轴力",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "bolt-seating-before-release",
+      "kind": "experience",
+      "path": "experience/bolt-seating-before-release.json",
+      "related": [],
+      "sha256": "acbc1d00a474f6e223b89cd6cfa363f42c12a5c900918b469ebbe7a6ef3c80af",
+      "summary": "切换到力控制前检查头下最小开口、受压面积、当前轴力及自由度。如真实装配允许，先以可追踪的位移闭合空程，再确认轴力建立并切换。",
+      "tags": [
+        "胀紧套",
+        "螺栓",
+        "预紧截面",
+        "就位",
+        "间隙"
+      ],
+      "title": "从位移控制切换前先确认头下就位",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "bulk-result-identity",
+      "kind": "experience",
+      "path": "experience/bulk-result-identity.json",
+      "related": [],
+      "sha256": "3966b18317e304ded76b281d2462015d1875f695eadc93e820e809517dccbd05",
+      "summary": "按实例、单元、节点、位置和帧共同定位，先独立读取一个已知点。批量读取时保留字段和数据块引用，同步复制标签与数值。对照截面合力，再重复导出。",
+      "tags": [
+        "开孔板",
+        "NFORC",
+        "COORD",
+        "批量读取",
+        "后处理"
+      ],
+      "title": "用自由体定位看似合理的错列数据",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "cantilever-tip-location",
+      "kind": "experience",
+      "path": "experience/cantilever-tip-location.json",
+      "related": [],
+      "sha256": "ddcd4b786a8d442457d2044238d11cbc3b26cf52a506da56feea7dfb1e1b4ea4",
+      "summary": "用几何位置和方向定义端面中心。每级网格按坐标重新定位，若中心不在节点上，记录所在单元与插值方法。把中心值、端面均值和全场极值分栏，极值另给位置与时刻。",
+      "tags": [
+        "悬臂梁",
+        "挠度",
+        "自由端",
+        "网格敏感性"
+      ],
+      "title": "跨网格比较同一个自由端测点",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "cone-hole-idealization",
+      "kind": "experience",
+      "path": "experience/cone-hole-idealization.json",
+      "related": [],
+      "sha256": "406684b29d758948b3319b86c8fc50b54d5207dca7e6382bd88173702edab50f",
+      "summary": "把孔口与承压面的交线列为保护特征。用局部几何对照比较有效承压面积、孔口峰值、工作角和平台扭矩，记录两版都省略的细节。",
+      "tags": [
+        "胀紧套",
+        "孔口",
+        "锥面",
+        "几何简化"
+      ],
+      "title": "开孔接近锥面时单独检查简化影响",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "contact-first-touch",
+      "kind": "experience",
+      "path": "experience/contact-first-touch.json",
+      "related": [],
+      "sha256": "364b852e91d59dd8d758b4035b5b2274ae67c14c226da94b6a009d4ff15e7e8c",
+      "summary": "结合首个失败增量的奇异自由度，查初始间隙、法向、候选面和约束离散。保持真实支承与载荷，另建单因素离散对照。确认合力传递后再查压力形状。",
+      "tags": [
+        "赫兹",
+        "相切",
+        "接触初始化",
+        "刚体运动"
+      ],
+      "title": "初始相切时先检查约束是否建立",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "contact-gap-history",
+      "kind": "experience",
+      "path": "experience/contact-gap-history.json",
+      "related": [],
+      "sha256": "2d23036a2253cb47cf166dacf5f42cde98e517b7f4bf229d940731ce478b2ff6",
+      "summary": "逐帧重建双侧变形轮廓，记录共同坐标范围、距离方向和边间插值。与接触开口量并排比较，报告最大重叠时刻、位置和末态。",
+      "tags": [
+        "赫兹",
+        "COPEN",
+        "小滑移",
+        "几何重叠",
+        "全过程"
+      ],
+      "title": "用变形几何复查整个接触历程",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "contact-pressure-integral",
+      "kind": "experience",
+      "path": "experience/contact-pressure-integral.json",
+      "related": [
+        "contact-gap-history"
+      ],
+      "sha256": "43bcf8f183c83bababedc40242cc1759b9f303e4dc2e4a1c6ea7ae46b2b75dea",
+      "summary": "先从自由体确定总力、对称倍数和轴向长度。按接触法向与目标方向的投影积分压力。保留求解器接触力的独立求和，并复核端点及积分权重。",
+      "tags": [
+        "赫兹",
+        "接触压力",
+        "CPRESS",
+        "积分",
+        "力平衡"
+      ],
+      "title": "分别核对支反力、接触合力与压力积分",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "effective-impact-gap",
+      "kind": "experience",
+      "path": "experience/effective-impact-gap.json",
+      "related": [],
+      "sha256": "a77813defaffca61451d49843ff37f66223fa4198eb5d6c7b46e28c1fe56f02b",
+      "summary": "以向下为正，由 s = v₀t + gt²/2 反推接触前行程。记录首个超阈值样本和前一样本，比较名义外表面、壳偏置和有效接触厚度。先用短段复验。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "壳边缘",
+        "有效间隙",
+        "首触"
+      ],
+      "title": "由首个反力样点复查有效落距",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "fastener-mesh-transfer",
+      "kind": "experience",
+      "path": "experience/fastener-mesh-transfer.json",
+      "related": [],
+      "sha256": "f68cd4a6c6e87b48f56b9c683a4307b5f2f6a0753e595c45a647c24bfebbb6ed",
+      "summary": "保持受力环网格不动，单独改变锚固段的周向与轴向分辨率。对照原热点、当前全域峰值及其距离，跟踪周边内力分配。",
+      "tags": [
+        "胀紧套",
+        "紧固件",
+        "绑定",
+        "载荷传递"
+      ],
+      "title": "排查锚固侧网格对被连接件的影响",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "friction-slip-tolerance",
+      "kind": "experience",
+      "path": "experience/friction-slip-tolerance.json",
+      "related": [],
+      "sha256": "8ecc1bff495553607c89619c41b3e7bc49904e6a847d2730d444bd1d65ef2a32",
+      "summary": "保持物理摩擦系数不动，仅改变允许弹性滑移。分别按同一固定事件阈值和各自阈值后处理，比较扭转刚度、局部首滑及平台变化。",
+      "tags": [
+        "胀紧套",
+        "弹性滑移",
+        "数值容差",
+        "摩擦"
+      ],
+      "title": "将数值滑移容差与事件阈值拆开",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "hole-end-distance",
+      "kind": "experience",
+      "path": "experience/hole-end-distance.json",
+      "related": [],
+      "sha256": "3462b66fdca4d436f0ac5e047b9704ba553970df8892e15e8d66c4d4a6922ea9",
+      "summary": "保持板宽、孔径、厚度、应力基准及孔周网格相同，只在远端延长板材。比较固定角度孔壁曲线和截面结果，再与网格变化量比较。",
+      "tags": [
+        "开孔板",
+        "端部效应",
+        "有限宽度",
+        "边界敏感性"
+      ],
+      "title": "单独检验加载端距离",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "hole-ligament-equilibrium",
+      "kind": "experience",
+      "path": "experience/hole-ligament-equilibrium.json",
+      "related": [],
+      "sha256": "c669c9fed6dbb282ef89e25c2cf6210530a695e963bead262fbead2fb3a8772c",
+      "summary": "只取切面一侧的自由体，注明外法向。逐段积分应力张量与法向的乘积，二维模型计入厚度。各段分列后再与同侧单元节点力和端部载荷核对。",
+      "tags": [
+        "开孔板",
+        "韧带",
+        "截面平衡",
+        "自由体"
+      ],
+      "title": "对有孔截面按实体区间积分",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "hole-nominal-stress",
+      "kind": "experience",
+      "path": "experience/hole-nominal-stress.json",
+      "related": [],
+      "sha256": "04f76879680337d72f9486a85303eb452957f45d295a5d070028b05e7d4cac9a",
+      "summary": "先写出名义应力 P/(Wt) 和 P/[(W−d)t]。同一孔壁峰值下，K净 = (1−d/W) K毛。引用表格前核实其归一化方式及径宽比定义。",
+      "tags": [
+        "开孔板",
+        "孔边应力",
+        "应力集中系数",
+        "毛截面",
+        "净截面"
+      ],
+      "title": "先分清毛截面与净截面基准",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "hole-wall-vs-gauss",
+      "kind": "experience",
+      "path": "experience/hole-wall-vs-gauss.json",
+      "related": [
+        "hole-nominal-stress"
+      ],
+      "sha256": "9771ba0bd2bb1d32dc20e419c8cbafbb0d408c2d5d27c083a11968b82a546481",
+      "summary": "固定孔壁角度、载荷轴和应力分量。在统一基底下外推张量至孔壁，再向局部切向投影。首排积分点单列其到壁距离，保留未平均值。",
+      "tags": [
+        "开孔板",
+        "孔壁",
+        "外推",
+        "积分点",
+        "环向应力"
+      ],
+      "title": "把孔壁峰值与邻近积分点分开",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "impact-peak-vs-impulse",
+      "kind": "experience",
+      "path": "experience/impact-peak-vs-impulse.json",
+      "related": [
+        "secondary-impact-window"
+      ],
+      "sha256": "38c4ab74f4e8172bd4e9ba1519de3059e784fd95d96f2819dffc7d4ab92ca73e",
+      "summary": "逐增量积分实际反力时间戳，计入重力冲量，与运动质量的动量变化核对。分列峰宽、原始峰与固定物理窗均值峰。移动平均后重新扫描所有测区。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "冲量",
+        "峰值",
+        "采样",
+        "能量"
+      ],
+      "title": "分开验证冲量、窄力峰和测区响应",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "initial-overclosure-trace",
+      "kind": "experience",
+      "path": "experience/initial-overclosure-trace.json",
+      "related": [],
+      "sha256": "925aaf33582a7ecf458410f025e7786e70cde124d6da934b0c558fe5e90901d1",
+      "summary": "分别读取初始过闭合、自动移点、残余相交和共面集合。把异常节点映射回截面，与真实间隙及网格尺度比较，修复几何后核对首帧速度和初始能量。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "初始穿透",
+        "Data",
+        "Check",
+        "接触"
+      ],
+      "title": "输入检查结束后还要查几何调整",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "job-identity-monitoring",
+      "kind": "experience",
+      "path": "experience/job-identity-monitoring.json",
+      "related": [],
+      "sha256": "7e553d1bb52c26dffb5c76e8c3bcae54018574c192a6953ba17d79dad3a21a1b",
+      "summary": "用作业目录、启动回执、进程创建时间和父子关系共同定位。按阶段采样主机余量、进程组工作集、工作盘和临时区。按状态文件实际推进量更新耗时预估，收尾另查终态和可读结果。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "资源监控",
+        "进度",
+        "显式",
+        "求解器"
+      ],
+      "title": "分开监控作业身份、资源与求解进度",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "joint-event-resolution",
+      "kind": "experience",
+      "path": "experience/joint-event-resolution.json",
+      "related": [
+        "joint-slip-stages"
+      ],
+      "sha256": "3ff44e74dc9edbbf946127c00ba316423a888ba1382399b6fed392b418304776",
+      "summary": "在起滑前后局部减小加载增量，保存判据需要的连续帧。再独立收紧平台段步长。固定取值阈值和物理窗口，注明是否用插值。",
+      "tags": [
+        "胀紧套",
+        "起滑",
+        "时间分辨率",
+        "采样"
+      ],
+      "title": "起滑与扭矩平台分别安排采样",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "joint-friction-preload",
+      "kind": "experience",
+      "path": "experience/joint-friction-preload.json",
+      "related": [],
+      "sha256": "d10cab54e8db968f87e18cc069a685849f8de480a046d6715caf1e3d32755f05",
+      "summary": "以已核定的装配几何为基准，先单独扰动指定界面的摩擦，再单独改变保留轴力。对齐锁紧状态与驱动控制，比较压力、扭矩和相对角。",
+      "tags": [
+        "胀紧套",
+        "摩擦系数",
+        "预紧力",
+        "参数敏感性"
+      ],
+      "title": "摩擦与预紧力分别做单因素对照",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "joint-gauge-rotation",
+      "kind": "experience",
+      "path": "experience/joint-gauge-rotation.json",
+      "related": [],
+      "sha256": "51f134722af3424c51909e36c134d0829998ffaf5ae35bd7bace46cf93d5c4c7",
+      "summary": "在连接区两侧固定量测截面，去掉平移后分别拟合绕共同轴线的转角。记录锁紧后的初始角和保持力矩。以同一参考点定义 ΔT/Δθ，角度用弧度，另核自由段的 TL/(GJ)。",
+      "tags": [
+        "胀紧套",
+        "扭转刚度",
+        "近场转角",
+        "零点"
+      ],
+      "title": "把连接转角与自由轴段扭转分开",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "joint-slip-stages",
+      "kind": "experience",
+      "path": "experience/joint-slip-stages.json",
+      "related": [],
+      "sha256": "73465b95986eb1bca17981873940a17c23ddda998082e12caba2af58cfb0148f",
+      "summary": "预先规定受压掩码、滑移方向、相邻面片和连续样本数。局部事件报告前后帧区间。整体事件另核滑动带连通性、扭矩平台及相对角增长，卸载残角只作辅助证据。",
+      "tags": [
+        "胀紧套",
+        "摩擦",
+        "起滑",
+        "滑移带",
+        "卸载"
+      ],
+      "title": "区分局部滑动与持续打滑",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "latch-parallel-sections",
+      "kind": "experience",
+      "path": "experience/latch-parallel-sections.json",
+      "related": [],
+      "sha256": "6cf1d0e425ee5eff7635af19b611ac4be7fe00406ef5b6a647aca048a962cf63",
+      "summary": "同时切过中指、两侧挡耳和台阶。按随动坐标跟踪搭接、侧移和出口方向，分别检查裙扣、盖扣及邻近零件。结合接触力和变形外形判断。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "卡扣",
+        "挡耳",
+        "投影搭接"
+      ],
+      "title": "用不同截面复核卡扣的保持路径",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "mount-footprint-sensitivity",
+      "kind": "experience",
+      "path": "experience/mount-footprint-sensitivity.json",
+      "related": [
+        "mat-abs-reference-static"
+      ],
+      "sha256": "4a814e242846ddd997056ef5ed443453b21d73214b2355ff2dcf68b050d27c76",
+      "summary": "保持接触几何、质量与载荷不变，分别改变支承传力面积、数值控制和局部网格。比较整体冲量、部件能量及板区峰值。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "电机座",
+        "传力面积",
+        "人工能"
+      ],
+      "title": "用载荷作用面积检验支承简化",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "numeric-export-tolerance",
+      "kind": "experience",
+      "path": "experience/numeric-export-tolerance.json",
+      "related": [],
+      "sha256": "da78b6ff80957777c96be5708baf71325c8279cebf0d8b1e8cc7207d92b0dfdd",
+      "summary": "为近零量指定有单位的绝对误差尺度。写出前转换数组标量为可序列化数值，并单独检查非有限值。重新打开导出件，对照行数、极值位置和单位。",
+      "tags": [
+        "悬臂梁",
+        "浮点",
+        "绝对误差",
+        "数据导出",
+        "JSON"
+      ],
+      "title": "近零值和序列化要分别检查",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "paper-observable-pairing",
+      "kind": "experience",
+      "path": "experience/paper-observable-pairing.json",
+      "related": [
+        "lit-contact-subsurface"
+      ],
+      "sha256": "95905c02d71c7204217fdc6015cf2a1ed83dab55ee593ba4b9e437cd4b932185",
+      "summary": "记录上下体、变量、取样深度和横坐标。按相同节点布局比较阶次，明确滑移形式和积分方式是否同时变化。分开评价中心水平、带宽、峰值和波动幅度，给出核心区和边缘区。",
+      "tags": [
+        "赫兹",
+        "文献复现",
+        "网格失配",
+        "表面压力",
+        "近表层"
+      ],
+      "title": "按论文真实测量位置比较波动",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "quadratic-face-work",
+      "kind": "experience",
+      "path": "experience/quadratic-face-work.json",
+      "related": [
+        "bench-quadratic-face-weights"
+      ],
+      "sha256": "ec036929303b4742e0bc378cfb4a33c75f4a37f2a283e319360850f57740d992",
+      "summary": "积分形函数并按全局节点合并。面积 A 的单面每个角点权重为 −A/12，每个边中点为 A/3。线性比例加载从零开始时，终态外力功为 ½Σ(Fᵢ·uᵢ)。",
+      "tags": [
+        "悬臂梁",
+        "外力功",
+        "二次面",
+        "ALLWK",
+        "形函数"
+      ],
+      "title": "用一致节点力复算均布牵引做功",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "restart-slip-history",
+      "kind": "experience",
+      "path": "experience/restart-slip-history.json",
+      "related": [
+        "joint-slip-stages"
+      ],
+      "sha256": "2988d3211e63e8dbc4fdc5acffe5d4e2e7a33654f03a2021610a0486dc8d5782",
+      "summary": "保存锁紧零点与最后接受状态。重启动前核对父步、增量和接口标识。按同一基底拼接有符号相对滑移，去重接缝帧。区分净滑移和逐段绝对路程。",
+      "tags": [
+        "胀紧套",
+        "重启动",
+        "卸载",
+        "累计滑移"
+      ],
+      "title": "卸载重启动要延续滑移历史",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "C",
+      "id": "result-channel-contract",
+      "kind": "experience",
+      "path": "experience/result-channel-contract.json",
+      "related": [
+        "numeric-export-tolerance"
+      ],
+      "sha256": "42b1d273eb97207f5cbe4aeb0c0e10a7b73f31d0eaa5a929c7fb662c3b427f9d",
+      "summary": "按步骤、区域、物理量、分量和时钟建立预期清单。检查退出码、异常流、帧数、非空量和产物读回。分部能量按构件分组，接触力按接触面与方向分组，另与总反力对照。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "ODB",
+        "接触力",
+        "CFN",
+        "后处理",
+        "退出码"
+      ],
+      "title": "检查后处理的实际变量与分组覆盖",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "secondary-impact-window",
+      "kind": "experience",
+      "path": "experience/secondary-impact-window.json",
+      "related": [],
+      "sha256": "71fb93dd7774a80fc08e2d47818804feaad00c1757823fb1ae8361ed2d54eb7a",
+      "summary": "同时查看分部接触、地面力、质心速度和目标响应。若仍在下降、持续接触或峰值靠近终点，保留统一短窗，另列延长窗口及结束时状态。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "二次碰撞",
+        "回弹",
+        "时间窗"
+      ],
+      "title": "用反力和质心速度检查时间窗截断",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "shell-gauge-area",
+      "kind": "experience",
+      "path": "experience/shell-gauge-area.json",
+      "related": [
+        "impact-peak-vs-impulse"
+      ],
+      "sha256": "3687c3d38c19ed907bd356479ea9088992d8e7768c0a93ee1d432858e303c5d0",
+      "summary": "固定未变形测区，扣除孔槽，按单元相交面积加权。分别取两面。若 γ₁₂ 为工程剪应变，面内最大主值为 (ε₁₁ + ε₂₂ + √[(ε₁₁−ε₂₂)² + γ₁₂²])/2。",
+      "tags": [
+        "机器人",
+        "跌落",
+        "控制板",
+        "LE12",
+        "截面点",
+        "面积加权"
+      ],
+      "title": "按固定测区和壳面复算主拉应变",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "solid-support-resultant",
+      "kind": "experience",
+      "path": "experience/solid-support-resultant.json",
+      "related": [],
+      "sha256": "67b15e1e3bed6f2593cb2a501a34d8ed1b405f1c0988c7d3f9a44fc28ec5546e",
+      "summary": "选定矩心 O 和统一坐标系，对支承的唯一节点求和。合力为 ΣRFᵢ，合矩为 Σ[(rᵢ−rO)×RFᵢ]。用同一矩心计算外载力矩，逐帧核对三个分量与符号。",
+      "tags": [
+        "悬臂梁",
+        "反力矩",
+        "RF",
+        "叉积",
+        "力矩平衡"
+      ],
+      "title": "从实体支承节点恢复合力矩",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "taper-end-load-path",
+      "kind": "experience",
+      "path": "experience/taper-end-load-path.json",
+      "related": [],
+      "sha256": "98d2b95a190e25d0d12b24cf568f994cd058c5664b68c5c2469f1d457096a03e",
+      "summary": "从装配图区分自由位置、安装行程和锁紧位置。逐级列出总螺栓轴力、端面分力、锥面轴向分力及轴侧面压，并用力平衡闭合。",
+      "tags": [
+        "胀紧套",
+        "轴毂",
+        "预紧",
+        "端面间距"
+      ],
+      "title": "先查预紧力是否绕过了锥面",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "bench-quadratic-face-weights",
+      "kind": "benchmarks",
+      "path": "benchmarks/bench-quadratic-face-weights.json",
+      "related": [],
+      "sha256": "2f277157e57475d63df4f60ae5bd8e7e97a4cb511488908dc9edc07ff4f65514",
+      "summary": "用合力、力矩和非均匀虚位移检查均布牵引的等效节点力。",
+      "tags": [
+        "悬臂梁",
+        "一致节点力",
+        "二次面",
+        "虚功"
+      ],
+      "title": "平面八节点面的一致载荷手算",
+      "version": "1"
+    }
+  ],
+  "schema": "fea-library/1",
+  "scope": "public"
+}
