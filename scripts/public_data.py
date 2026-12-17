@@ -185,7 +185,7 @@ def install(cache, raw, idx, files, base, fetch):
 
 
 def choose(bundled, mode=None, force=False, fetch=download, cache=None, private=None):
-    mode = mode or os.environ.get("FEA_PUBLIC_UPDATE", "auto")
+    mode = mode or os.environ.get("FEA_PUBLIC_UPDATE") or "offline"
     need(mode in MODES, "FEA_PUBLIC_UPDATE must be auto, notify or offline")
     root, local = None, None
     try:
@@ -228,5 +228,8 @@ def choose(bundled, mode=None, force=False, fetch=download, cache=None, private=
             kb.atomic(stamp,kb.encode({"when":now,"state":state,"edition":local["edition"] if local else None}))
         return root, state
     except Exception as error:
+        if mode == "offline":
+            # A missing or inaccessible cache must not turn a lookup into a network check.
+            return bundled if valid(bundled) else None, "offline"
         print("Public data refresh unavailable ("+type(error).__name__+"). Keeping verified local data.",file=sys.stderr)
         return root or (bundled if valid(bundled) else None), "unavailable"

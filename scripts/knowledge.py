@@ -415,7 +415,9 @@ def run(args):
     if args.cmd=="update":
         sys.path.insert(0,str(PACKAGE/"scripts"))
         import public_data
-        root, state=public_data.choose(PUBLIC,args.update_mode,force=True,private=private_root(args.private_root))
+        # A deliberate update is a one-shot request. Respect a configured offline policy.
+        mode = args.update_mode or os.environ.get("FEA_PUBLIC_UPDATE") or "auto"
+        root, state=public_data.choose(PUBLIC,mode,force=True,private=private_root(args.private_root))
         require(state!="unavailable", "download failed, previous data retained")
         return dict(state=state,public_root=str(root) if root else None,
                     catalog=status(root,"public") if root else None)
@@ -465,9 +467,9 @@ def run(args):
 def main():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--private-root",help="absolute isolated data directory, overriding FEA_PRIVATE_ROOT and local user settings")
-    cli.add_argument("--update-mode",choices=("auto","offline","notify"),help="public data only, defaults to FEA_PUBLIC_UPDATE or auto")
+    cli.add_argument("--update-mode",choices=("auto","offline","notify"),help="public lookups are offline by default. Overrides FEA_PUBLIC_UPDATE for this command only")
     sub=cli.add_subparsers(dest="cmd",required=True)
-    sub.add_parser("update", help="refresh only reviewed public data now")
+    sub.add_parser("update", help="manually refresh public data once without changing lookup defaults")
     sub.add_parser("init",help="initialize the local private library")
     sub.add_parser("add",help="add one private entry and its explicit attachments").add_argument("record",type=Path)
     sub.add_parser("reindex",help="rebuild a reviewed library index locally").add_argument("--scope",choices=("public","private"),required=True)

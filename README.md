@@ -14,7 +14,9 @@
 
 **继续研究**　新作业默认依次命名为 JOB001、JOB002，沿用已有名称或用户指定名称。保留原始设计意图，在副本修复可核实的明显错误。后续实测可用于偏差诊断、标定与模型修正，单独核对独立验证数据。大文件原位索引，默认不打包。
 
-**公共资料自动更新，程序手动更新**　[五题经验](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [四类资料](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json) · [离线、提醒与自动更新选择](references/知识库与收录.md)。默认检索公共数据时最多每天检查一次新版，离线仍可读取已核实的快照。只下载公共资料，个人记录留在技能外的本地私有库。
+**公共知识库默认离线。** 检索、查看和校验只读取本地缓存或随包快照，不自动检查新版或弹出提醒。需要新资料时可请 AI “手动更新公共知识库”。本次更新只下载公共数据，不改变离线设置。技能程序单独手动更新。
+
+[手动更新方法](references/知识库与收录.md) · [五题经验](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [四类资料](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json)
 
 **按进度取用**　完整项目从问题、物理模型和验证方案开始，经过离散与输入核对、求解、取值和验证，交付统一报告。已有模型、网格、INP 或 ODB 时可直接处理当前阶段。只查进度、诊断或提图时不重复建模或提交。见[任务入口](SKILL.md)。
 
@@ -84,7 +86,9 @@ AI 按项目或版本维护作业记录。新项目按需用 `CURRENT_JOB.json` 
 
 **Verification follows the decision.** Describe the intended use, operating conditions and accuracy needs. The agent selects checks for the relevant quantities, identifies evidence gaps and adapts the report to the task. See [scope and evidence](references/结果有效性与执行边界.md).
 
-**Public data updates automatically. Software updates are manual.** Public searches check for reviewed data up to once a day. Cached data remains available offline. Choose automatic, notification-only or offline access in the [library guide](references/知识库与收录.md). [Five case studies in Chinese](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [Public index](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json). No private data or queries are sent by the updater.
+**The public library is offline by default.** Searches, record views and integrity checks use verified local data without checking for updates or displaying update prompts. Request a [one-time data update](references/知识库与收录.md) when needed. It leaves offline mode in place. Software updates remain manual.
+
+[Five case studies in Chinese](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [Public index](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json)
 
 A full study proceeds from the engineering question and idealization to discretization, input review, solving, verification and reporting. For an existing study, use the relevant [task entry](SKILL.md) for model changes, meshing, submission, status checks, recovery, extraction or comparison. A progress query requires no new solve.
 
