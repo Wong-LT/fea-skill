@@ -1,0 +1,30 @@
+{
+  "applies": "弹性接触的核对顺序",
+  "date": "2026-12-14",
+  "grade": "B",
+  "grade_basis": "公开解析问题与求解器基准对照，未做本地实测。",
+  "id": "contact-pressure",
+  "kind": "experience",
+  "limits": "必须核实载荷和几何是否满足解析假设，不能将理想圆柱结果直接外推至有限边缘。",
+  "related": [
+    "lit-hertz",
+    "bench-hertz"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Results and discussion",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-hertzcontact.htm"
+    }
+  ],
+  "summary": "先检查接触区域和反力，再对比接触全宽、压力分布、峰位及穿透。刚度稳定不能单独证明局部压力已稳定。",
+  "tags": [
+    "接触",
+    "赫兹",
+    "压力",
+    "穿透",
+    "刚度"
+  ],
+  "title": "接触压力与变形分开验收",
+  "version": "1"
+}

@@ -1,0 +1,30 @@
+{
+  "applies": "按位移、力或指定泛函选细化策略",
+  "author": "R. Becker, R. Rannacher",
+  "date": "2026-12-14",
+  "doi": "10.1017/S0962492901000010",
+  "id": "lit-goal2001",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "原则参考。没有实现或验证特定求解器的对偶问题。",
+  "read_scope": "Acta Numerica，出版页题录与摘要",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Acta Numerica，出版页题录与摘要",
+      "ref": "https://www.cambridge.org/core/journals/acta-numerica/article/an-optimal-control-approach-to-a-posteriori-error-estimation-in-finite-element-methods/5C67A03F528C6FA69F37A97DF5C3BE19"
+    }
+  ],
+  "summary": "全局范数的误差不必与关注量的误差同步。按目标量处理局部残差和敏感性。",
+  "tags": [
+    "目标量",
+    "残差",
+    "后验",
+    "DWR",
+    "自适应",
+    "有限元"
+  ],
+  "title": "An optimal control approach to a posteriori error estimation in finite element methods",
+  "version": "1",
+  "year": "2001"
+}

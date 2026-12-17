@@ -1,0 +1,29 @@
+{
+  "applies": "确定细化位置与再分析策略",
+  "author": "O. C. Zienkiewicz, J. Z. Zhu",
+  "date": "2026-12-14",
+  "doi": "10.1002/nme.1620240206",
+  "id": "lit-zz1987",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "仅核摘要，不能从中导出一套通用划网阈值。",
+  "read_scope": "IJNME 24, 337–357，出版页题录与摘要",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "IJNME 24, 337–357，出版页题录与摘要",
+      "ref": "https://onlinelibrary.wiley.com/doi/10.1002/nme.1620240206"
+    }
+  ],
+  "summary": "用后验误差估计指导局部重划，兼顾整体能量范数与局部误差信息。",
+  "tags": [
+    "后验",
+    "自适应",
+    "网格",
+    "误差",
+    "ZZ"
+  ],
+  "title": "A simple error estimator and adaptive procedure for practical engineerng analysis",
+  "version": "1",
+  "year": "1987"
+}

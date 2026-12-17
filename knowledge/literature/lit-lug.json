@@ -1,0 +1,29 @@
+{
+  "applies": "应力集中与局部加密",
+  "author": "Dassault Systèmes",
+  "date": "2026-12-14",
+  "doi": null,
+  "id": "lit-lug",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "算例耗时比不能直接用于其他机器的资源预测。",
+  "read_scope": "Abaqus 教学指南，表 1、表 2 与图 4～6",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Abaqus 教学指南，表 1、表 2 与图 4～6",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmmeshconverg.htm"
+    }
+  ],
+  "summary": "位移、孔边应力与连接尖角的峰值具有不同细化趋势。全局细化可与针对孔边的局部方案对照。",
+  "tags": [
+    "吊耳",
+    "孔边",
+    "收敛",
+    "奇异性",
+    "网格"
+  ],
+  "title": "Mesh convergence · connecting lug",
+  "version": "1",
+  "year": "2025"
+}

@@ -1,0 +1,46 @@
+{
+  "applies": "小挠度、线弹性、均匀截面、理想固支，横向载荷过截面中心，忽略剪切变形。",
+  "date": "2026-12-14",
+  "expected": {
+    "I_mm4": 1666.6666666666667,
+    "deflection_magnitude_mm": 0.4,
+    "force_magnitude_N": 50,
+    "moment_magnitude_Nmm": 10000
+  },
+  "id": "bench-cantilever",
+  "inputs": {
+    "E_MPa": 200000,
+    "L_mm": 200,
+    "P_N": 50,
+    "b_mm": 20,
+    "h_mm": 10
+  },
+  "kind": "benchmarks",
+  "limits": "输入为教学假设。柔性夹具、局部压陷或厚梁不直接套用。",
+  "method": "I=b h³/12，端部挠度幅值=P L³/(3 E I)，固支反力矩幅值=P L。注意弯曲高度和量纲。",
+  "related": [
+    "lit-reduced"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "第 1 页，端部集中力的悬臂梁挠度",
+      "ref": "https://www.ce.memphis.edu/4122/notes/pdfs/beam_deflections_and_slopes.pdf"
+    },
+    {
+      "location": "单元类型及厚度离散说明",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmreduced.htm"
+    }
+  ],
+  "status": "理论基准。未运行有限元求解，未进行实物验证。",
+  "summary": "检查挠度、反力和支座反力矩的单位与量级。",
+  "tags": [
+    "悬臂梁",
+    "刚度",
+    "位移",
+    "手算",
+    "弯曲"
+  ],
+  "title": "等截面悬臂梁端部横向载荷",
+  "version": "1"
+}

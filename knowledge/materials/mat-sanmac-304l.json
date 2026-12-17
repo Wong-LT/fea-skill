@@ -1,0 +1,186 @@
+{
+  "applies": "核对牌号、试样、温度、制造方式和取向后作为候选输入。",
+  "date": "2026-12-14",
+  "id": "mat-sanmac-304l",
+  "kind": "materials",
+  "limits": "限定该商品和供货形态，热膨胀、塑性、许用限值与工艺须另核。",
+  "material": "Alleima Sanmac 304/304L",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "厂商版 2025-05-09，物性表第 4、5 页",
+      "ref": "https://www.alleima.com/contentassets/4cbc883cc079401e8379e4764c662077/datasheet-sanmac-304304l-en-v2025-05-09-0637-version-1.pdf/download"
+    }
+  ],
+  "status": "来源已定位，项目采用前复核",
+  "summary": "温度相关的弹性模量、导热率及比热容摘录。",
+  "tags": [
+    "钢",
+    "不锈钢",
+    "奥氏体",
+    "304L",
+    "304",
+    "密度",
+    "模量",
+    "热导率",
+    "比热容",
+    "温度"
+  ],
+  "title": "Alleima Sanmac 304/304L",
+  "use_as_allowable": false,
+  "values": [
+    {
+      "condition": "物性表未列温度",
+      "method": "厂商物性表",
+      "property": "密度",
+      "source": 1,
+      "unit": "g/cm³",
+      "value": 7.9
+    },
+    {
+      "condition": "20 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 200
+    },
+    {
+      "condition": "20 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 15
+    },
+    {
+      "condition": "20 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 475
+    },
+    {
+      "condition": "100 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 194
+    },
+    {
+      "condition": "100 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 16
+    },
+    {
+      "condition": "100 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 500
+    },
+    {
+      "condition": "200 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 186
+    },
+    {
+      "condition": "200 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 18
+    },
+    {
+      "condition": "200 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 530
+    },
+    {
+      "condition": "300 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 179
+    },
+    {
+      "condition": "300 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 20
+    },
+    {
+      "condition": "300 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 560
+    },
+    {
+      "condition": "400 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 172
+    },
+    {
+      "condition": "400 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 22
+    },
+    {
+      "condition": "400 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 580
+    },
+    {
+      "condition": "500 °C",
+      "method": "厂商表列 MPa × 10³ 换算",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 165
+    },
+    {
+      "condition": "500 °C",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 23
+    },
+    {
+      "condition": "500 °C",
+      "method": "厂商物性表",
+      "property": "比热容",
+      "source": 1,
+      "unit": "J/(kg·K)",
+      "value": 600
+    }
+  ],
+  "version": "1"
+}

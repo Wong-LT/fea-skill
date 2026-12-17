@@ -6,37 +6,37 @@
 
 ## 中文
 
-`fea-skill` 是面向工程师的有限元分析（FEA）技能。适用于结构静力与接触、模态与瞬态动力，以及采用有限元离散的传热和热应力分析。按用户要判断的量，确定梁、壳或实体等模型表示，选择单元类型、工况和验证方法。
+`fea-skill` 面向工程师和做毕业设计的学生。只给一句话、图纸或已有结果即可开始。AI 代填任务书，提出可核对的模型与资源方案，在授权范围内实施并生成可复算的分析报告。适用于结构静力与接触、模态、瞬态响应、传热和热应力分析。
 
-**项目文件（输入） → 有限元分析流程（系统） → 分析报告（输出）**
+**怎么开始**　“帮我分析这块支架在 200 N 时是否超出位移限值。我有装配图，先给方案。” 把图纸和实际夹持条件交给 AI，其余设置由 AI 代拟。计划核对与正式提交分别记录，可以一次确认。
 
-几何建模 → 几何清理与理想化 → 有限元网格划分 → 材料、边界与工况设置 → 核对最终求解输入 → 求解 → 结果处理与报告
+**按实际目标验证**　告诉 AI 要做什么决定，以及已知工况和精度要求。AI 会针对关键指标选择必要的验证，预判关键时段，说明证据不足的部分。完整报告默认支持本科毕设，章节可按实际需要调整。见[结果有效性与执行边界](references/结果有效性与执行边界.md)。
+
+**继续研究**　新作业默认依次命名为 JOB001、JOB002，沿用已有名称或用户指定名称。保留原始设计意图，在副本修复可核实的明显错误。后续实测可用于偏差诊断、标定与模型修正，单独核对独立验证数据。大文件原位索引，默认不打包。
+
+**公共资料自动更新，程序手动更新**　[五题经验](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [四类资料](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json) · [离线、提醒与自动更新选择](references/知识库与收录.md)。默认检索公共数据时最多每天检查一次新版，离线仍可读取已核实的快照。只下载公共资料，个人记录留在技能外的本地私有库。
+
+**按进度取用**　完整项目从问题、物理模型和验证方案开始，经过离散与输入核对、求解、取值和验证，交付统一报告。已有模型、网格、INP 或 ODB 时可直接处理当前阶段。只查进度、诊断或提图时不重复建模或提交。见[任务入口](SKILL.md)。
 
 工具选择由工程师按环节指定。简单几何和小型验证算例默认在 Abaqus 中建模，复杂结构或多零件装配默认推荐 SOLIDWORKS，其余未指定环节默认用 Abaqus。例如，已有 AutoCAD 图纸可作为几何输入，也可指定 HyperMesh 划网。
 
 项目文件记录对象、工况和报告要回答的问题。按这套设计，有限元分析各环节依据同一份输入设置模型、网格和求解输出，再从计算结果中提取各项指标，形成分析报告。求解前，工程师可核对建模选择、输出请求和计划交付的原生图件。给出直接答案后，Abaqus 报告优先展示从 ODB 导出的原生云图和变形动画，再用曲线和统计解释结果。
 
-工程师版 Word 结果报告采用 GB/T 7713.3—2014 附录 E 的中文字体与字号。报告先回答用户关心的问题，再用相关结果对照解释结论，最后说明当前不足。展望仅供参考，建议工程师读完后自行撰写。[结果报告模板](assets/FEA结果报告模板.docx) · [图表与排版约定](references/工程结果报告与Word排版.md)
-
-### 有限元分析经验库
-
-[浏览 35 条分析经验](docs/experience/README.md) · [数据索引](knowledge/index.json)
-
-涵盖悬臂梁、开孔平板、圆柱线接触、胀紧套和机器人跌落。各条列出检查方法、证据和适用边界。
+完整分析交付统一的可编辑 Word 报告。首页保留小奶龙，中文字体与字号参照 GB/T 7713.3—2014 附录 E。正文覆盖直接结果、实际工况、原生云图及适用的动画、建模依据、精度与独立对照、复算证据、局限和展望。可用作本科毕业设计仿真章节的基础，进阶研究可继续增加参数研究或试验。实际工作需按院校要求和现有证据核对。[结果报告模板](assets/FEA结果报告模板.docx) · [图表与排版约定](references/工程结果报告与Word排版.md)
 
 ### 文献如何进入方案
 
 每个项目的预览都呈现“问题 → 检索 → 适用性比较 → 建模选择 → 验证”。AI 从已有资料和可靠来源查找依据，说明材料、工况及边界条件与当前项目的关系，再给出拟采用的方法与验证计划。依据摘要保留原文链接或 DOI、实际阅读范围和待补信息，便于工程师核对。常规分析可以复用适用的已知依据，复杂问题按缺口深入检索。
 
-研究文献以 JCR Q1 的 SCI 论文为主，Q2 仅作补充。优秀硕博论文以博士论文为主，院校在相关学科的 THE、U.S. News、软科或 QS 任一世界榜单前 100 即可，研究院校众多的热门专业可放宽至前 150。两类来源满足任一渠道即可进入候选。硕博论文优先参考论文奖项，结合导师在相关方向的学术贡献，再通过全文判断研究问题、方法、证据与结论的逻辑衔接及验证支持，记录判断依据。JCR 优先采用论文发表同年的指标，尚未发布时暂用最新可查分区，并注明年份与学科。
+优先本领域有代表性的高水平研究、可靠的一手数据及适用标准。JCR 分区、学科声誉与论文奖项用于发现和排序。检验论文的原始方法、数据一致性和适用条件。低分区、出处存疑或关键证据加严复算，查更正、撤稿与独立印证，记录采用理由或未决项。详见[文献核查](references/文献筛选与建模依据.md)与[物理校核](references/工程校核与方案比较.md)。
 
 ### 默认后台计算
 
-AI 在提交前按实际求解器自行核对最终输入和生效的模型设置。额外诊断作业（如 Abaqus `datacheck`）可按需建议，仅在工程师明确要求时运行。
+先估需求，再测硬件，默认中档。已有同源可靠数据时优先复用。确认包含计算的整体方案后，AI 自主决定是否需要隔离 Data Check。只要求提交一次或明确禁止检查时，不附加检查。
 
-**提交前先确认计算资源。** AI 会列出执行机器的物理核心数、逻辑线程数、总内存和当前可用内存，给出本次 CPU 数与内存推荐值及依据，等待工程师确认后提交。
+**确认的是使用边界。** 方案写明允许执行的范围、累计费用、时间、预留空间和异常处理条件。可在独立副本简化非关键几何、先粗后细、按需验证。重算不设次数上限，每次都要有明确依据和预算。只有约定异常条件命中且复核作业归属时，才能自主受控停止。关键物理变更和超预算另行确认。
 
-Windows 本机的 Abaqus 作业由技能直接调用[提交脚本](scripts/Submit-Abaqus.ps1)。Job 名采用英文字母、数字、下划线或短横线，以英文字母开头。回执引用本次作业的日志，后续工程结果从实际结果文件提取。
+Windows 本机通过[提交脚本](scripts/Submit-Abaqus.ps1)的 `-PlanOnly` 读取输入与依赖并生成计划指纹。核对方案并获准后才提交。支持工作目录环境文件、临时目录、并行选项、子程序和常见重启动。运行中用[观察脚本](scripts/Watch-Abaqus.ps1)查询启动器、日志、资源和告警。需要持续值守时使用[本地资源保护](scripts/Guard-Abaqus.ps1)。按授权设置持续阈值，同轮身份复验通过后方可发出一次受控停止请求。参数与边界见[提交与监控](references/Abaqus提交与监控.md)。
 
 **提交 job 默认采用无窗口后台计算。** Windows 用户可以在任务管理器中查看对应求解进程的运行情况、CPU 和内存占用。具体分析步、增量和完成状态可从作业日志查看，提交后会给出作业与日志位置。
 
@@ -44,9 +44,9 @@ Windows 本机的 Abaqus 作业由技能直接调用[提交脚本](scripts/Submi
 
 ### 作业记录与中断续接
 
-AI 按项目或版本维护作业记录。新项目用 `CURRENT_JOB.json` 定位当前任务，`records/<作业名>/` 保存各轮输入依据、回执和报告。达到约定目标并经原生结果确认正常完成后，才写入 `records.md`。工程指标是否达标另列。已有项目沿用原目录。[归档与验收示例](references/作业记录与成功台账.md)
+AI 按项目或版本维护作业记录。新项目按需用 `CURRENT_JOB.json` 定位当前任务，`records/<作业名>/` 保存各轮输入依据、回执和报告。达到约定目标并经原生结果确认正常完成后，才写入 `records.md`。工程指标是否达标另列。已有项目沿用原目录。[归档与验收示例](references/作业记录与成功台账.md)
 
-对已有项目说“继续”，AI 根据已确认方案、项目记录、当前进程和日志识别进度。运行中的 job 继续跟踪，完成的 job 进入结果处理；停止的 job 根据原因及可用重启动数据提出续算或重算方案。项目记录保留作业、输入、结果及下一步的位置。
+对已有项目说“继续”，AI 根据确认方案、当前进程与同轮日志识别阶段。[故障诊断与续算](references/故障诊断与续算.md)区分运行、停止、部分完成和可恢复状态。运行中的 job 继续跟踪，达到目标后转结果核查。求解中止时列首个相关异常、最后接受位置及续算条件。
 
 ### 两种输入方式
 
@@ -61,48 +61,52 @@ AI 按项目或版本维护作业记录。新项目用 `CURRENT_JOB.json` 定位
 
 这两个问题需要不同的数据。技能会在预览中分别列出满载时要保存的应力场，以及 P 点位移历程的方向和采样频率。它还会说明孔周拟用什么单元、哪里需要加密、怎样检查峰值对网格的敏感性。工程师可以直接修改其中一项，也可以一次确认整份方案。
 
-你会收到两份可编辑的文档。
+完整项目求解前提供两份可编辑文档，由 AI 代填。
 
 - **有限元分析项目任务书**整理分析目的、对象、工况和判据。材料牌号已知时，AI 可查找相关物性，列出来源、单位和适用条件，并标明哪些取值待确认。[Markdown 模板](assets/FEA项目任务书.md) · [Word 模板](assets/FEA项目任务书.docx)
-- **求解前方案预览**列出建模假设、单元类型、网格计划、场输出和历史输出。每个报告指标都关联到需要保存的数据。[预览模板](assets/仿真方案预览.md) · [Abaqus 与 Ansys Mechanical 设置示例](references/单元与输出设置.md)
+- **求解前方案预览**列出建模假设、单元类型、网格、场与历史输出、验证计划、资源预算和授权范围。每个报告指标都关联到实际需要保存的数据。[Word 模板](assets/仿真方案预览.docx) · [Markdown 模板](assets/仿真方案预览.md) · [单元与输出示例](references/单元与输出设置.md)
 
-工程师可以直接说“先比较哪种方案更硬”或“判断位移是否超限”。AI 据此拟定各指标的首轮精度。报告末尾指出哪些位置值得加密、哪些区域可以尝试粗化、分别影响什么结果，以及重算可能花费的时间。工程师决定是否继续。
+工程师可以直接说“先比较哪种方案更硬”或“判断位移是否超限”。AI 据此拟定各指标的首轮精度。报告末尾指出哪些位置值得加密、哪些区域可以尝试粗化、分别影响什么结果，以及重算可能花费的时间。确认的方案和预算内由模型自主安排有依据的补算。
 
-随包的网格经验包含局部加密、粗细过渡、共享界面和扫掠案例，也记录了反复补划后如何查清哪些实体仍然没有体单元。[网格经验与配图](references/mesh/abaqus_cae经验.md)
+[网格经验](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/experience/mesh/abaqus_cae经验.md)包含局部加密、粗细过渡、共享界面、扫掠和反复缺块案例。[比较和成本工具](references/批量比较与成本估算.md)用 Python 标准库辅助复算相邻级变化、独立参照偏差、参数敏感性及历史资源范围。算术核对不能替代对真实模型和结果的判断。
+
+### 经验积累与公开贡献
+
+- [网格分级与迭代](references/网格分级与迭代.md)给出可调整的尺寸和加密参考值。完整任务先粗算再局部细算，不把空间分级当作三次整机计算。
+- [公开知识库](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json)提供文献、材料、仿真经验与验证算例。另设独立私有库。AI 会[检索与收录](references/知识库与收录.md)，默认将新资料留在本地私有库。项目过程、独立经验和入库日志采用[三层记录](references/私有经验归档.md)，新结论关联来源，修订保留旧版。公共库只收审核后的提炼稿。
+- 完整任务结束后可自愿投稿。AI 先提炼和脱敏，再给出实际公开稿。未经明确同意不发送。公开 Issue 在提交时即可见，审核决定是否收录。维护者可用 GitHub 邮件通知接收 Gmail 提醒。见[操作与隐私边界](references/社区投稿与审核.md)。
 
 ## English
 
-`fea-skill` supports finite element analysis (FEA) of structures, contact, modal and transient response, heat transfer, and thermal stress. It turns engineering questions into model idealizations, element and mesh choices, load cases, verification steps, and a results report.
+`fea-skill` helps engineers and students turn a description, drawing, existing model or result file into a finite element analysis plan. It supports structures, contact, modal and transient response, heat transfer and thermal stress.
 
-**Project file (input) → Finite element analysis workflow (system) → Analysis report (output)**
+**Getting started**　“Will this bracket stay below the displacement limit at 200 N? I have an assembly drawing. Prepare the plan first.” Supply the actual support conditions. The agent proposes the technical settings and records the scope approved for execution.
 
-Geometry creation → Geometry cleanup and idealization → Finite element meshing → Materials, boundary conditions and load cases → Check final solver input → Solution → Postprocessing and reporting
+**Verification follows the decision.** Describe the intended use, operating conditions and accuracy needs. The agent selects checks for the relevant quantities, identifies evidence gaps and adapts the report to the task. See [scope and evidence](references/结果有效性与执行边界.md).
+
+**Public data updates automatically. Software updates are manual.** Public searches check for reviewed data up to once a day. Cached data remains available offline. Choose automatic, notification-only or offline access in the [library guide](references/知识库与收录.md). [Five case studies in Chinese](https://github.com/Wong-LT/fea-skill/blob/main/docs/experience/README.md) · [Public index](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json). No private data or queries are sent by the updater.
+
+A full study proceeds from the engineering question and idealization to discretization, input review, solving, verification and reporting. For an existing study, use the relevant [task entry](SKILL.md) for model changes, meshing, submission, status checks, recovery, extraction or comparison. A progress query requires no new solve.
 
 Engineers can choose tools for individual stages. Simple geometry and small verification models default to Abaqus modeling. Complex structures and multi-part assemblies default to SOLIDWORKS. The other stages default to Abaqus unless specified. Existing AutoCAD drawings can serve as geometry inputs, and HyperMesh can be selected for meshing.
 
 The project file defines the model scope, operating conditions, and questions the report should answer. In this design, the FEA workflow uses the same specification to build and mesh the model, run the analysis, and extract the requested results for the report. Before the run, engineers can review the model choices, output requests, and planned native figures. After the direct answers, Abaqus reports present native contour plots and deformation animations exported from the ODB. Derived curves and statistics follow where they help explain the results.
 
-The Word template follows Appendix E of GB/T 7713.3-2014 for Chinese fonts and type sizes. The report answers the engineer’s questions first, compares relevant results to explain the findings, and identifies current limitations. Suggested directions are optional. Engineers are encouraged to write their own outlook after reading the report. [Word template](assets/FEA结果报告模板.docx) · [Report and layout guide](references/工程结果报告与Word排版.md)
-
-### Field notes for finite element analysis
-
-[Browse 35 notes in Chinese](docs/experience/README.md) · [JSON index](knowledge/index.json)
-
-Five topics cover cantilever bending, plates with a hole, cylinder contact, shaft–hub locking assemblies, and robot drop impacts. Each note states the check, the evidence, and the limits of the observation.
+The [editable report](assets/FEA结果报告模板.docx) retains its cover mascot and Chinese typography based on Appendix E of GB/T 7713.3-2014. It connects direct answers and native results to modeling decisions, independent checks, uncertainty, cost, limitations and a reproducible record. It is designed to support an undergraduate simulation chapter. Authors can extend the same report for advanced studies and must check their institution’s requirements. See the [report guide](references/工程结果报告与Word排版.md).
 
 ### How evidence informs the plan
 
 Every project preview follows “question → research → applicability comparison → modeling choice → validation.” The agent reviews existing material and reliable sources, compares their materials, operating conditions, and boundaries with the current problem, and proposes methods and validation steps. The evidence summary includes source links or DOIs, the content actually reviewed, and remaining gaps. Routine analyses can reuse applicable evidence; complex problems call for further research where it affects the decision.
 
-Research papers primarily come from SCI journals in JCR Q1, with Q2 used only as supplementary evidence. Strong graduate theses, especially doctoral dissertations, are also eligible when the institution ranks in the relevant subject within the global top 100 in any one of THE, U.S. News, ShanghaiRanking, or QS. For popular disciplines studied at many institutions, this can extend to the top 150. Either route qualifies a source for consideration. Thesis awards receive priority in screening, alongside the academic contributions of the supervisor in the relevant field. Full-text assessment examines the logical connection between the research question, assumptions, methods, evidence, and conclusions, including validation and applicability. The assessment records its supporting sources. Prefer the JCR metric year matching the paper publication year. If that year is not yet released, use the latest verifiable quartile and record its year and subject category.
+Prioritize leading domain research, primary data and applicable standards. Journal quartiles and academic reputation inform discovery and screening. Assess the actual methods, data and applicability of each source. Apply extra scrutiny to lower-ranked or disputed sources and decision-critical evidence. Check corrections, retractions and independent support. See [evidence selection](references/文献筛选与建模依据.md) and [engineering checks](references/工程校核与方案比较.md).
 
 ### Background calculation by default
 
-Before submission, the agent checks the selected solver’s final input and active model settings against the agreed plan. It may suggest a separate diagnostic job, such as Abaqus `datacheck`, and runs it only at the engineer’s explicit request.
+Estimate demand before fitting the run to the available machine. Reuse comparable measurements first. Once the user has approved an execution plan, the assistant can decide whether to run an isolated Data Check within the agreed scope. A plan-only request, an explicit prohibition or authorization for a single submission takes priority.
 
-**Review computing resources before submission.** The agent reports the execution machine's physical cores, logical threads, total RAM, and currently available RAM. It recommends a CPU allocation and memory budget with a brief rationale, then waits for the engineer's confirmation before submitting the job.
+The default resource mode balances responsiveness and efficiency, taking account of bottlenecks, license limits and current headroom. The assistant can simplify noncritical geometry in a copy and refine the mesh based on the initial solution. Retries require evidence, a specific improvement and sufficient budget. Controlled termination requires a pre-agreed trigger and verified job identity.
 
-For local Windows Abaqus jobs, the agent invokes the [submission script](scripts/Submit-Abaqus.ps1) directly. Job names start with an ASCII letter and may contain ASCII letters, digits, underscores and hyphens. The receipt reports observed job evidence. Engineering results are extracted from the actual result file.
+On Windows, use [Submit-Abaqus.ps1](scripts/Submit-Abaqus.ps1) with `-PlanOnly` to review dependencies and record a plan fingerprint before authorized execution. [Watch-Abaqus.ps1](scripts/Watch-Abaqus.ps1) tracks evidence, available resources and warnings. The optional [local resource guard](scripts/Guard-Abaqus.ps1) checks sustained limits and verifies job identity before an authorized stop. See the [launch guide](references/Abaqus提交与监控.md) for supported interfaces and limitations.
 
 **Jobs are submitted for background calculation without opening a window.** On Windows, Task Manager shows the solver process and its CPU and memory usage. Solver logs provide the analysis step, increment, and completion status. The submission response identifies the job and its log location.
 
@@ -112,7 +116,7 @@ For local Windows Abaqus jobs, the agent invokes the [submission script](scripts
 
 The agent follows the project’s existing layout. In new projects, `CURRENT_JOB.json` points to the current job and `records/<job>/` holds the input references, receipts, and reports for each attempt. A run enters `records.md` once solver logs and results confirm normal termination and the agreed target. Engineering acceptance is recorded separately. [Job records and example](references/作业记录与成功台账.md)
 
-Ask to continue an existing project. The agent uses the confirmed plan, saved project records, current processes, and solver logs to identify progress. Running jobs remain under observation, completed jobs proceed to postprocessing, and stopped jobs are assessed for restart or a new run using the available restart data. The project record identifies the inputs, job, results, and next action.
+On resumption, check current processes and attempt-specific evidence. Follow a running job, verify completed results or assess the saved restart point and cost of recovery. See [failure diagnosis](references/故障诊断与续算.md).
 
 ### Two ways to provide input
 
@@ -127,11 +131,15 @@ In Codex, you can invoke the skill as shown below. Other agents can use the same
 
 Those questions call for different output requests. The preview identifies the stress field to save at full load and the displacement component and sampling frequency to use at P. It also explains the proposed element type, where to refine the mesh, and how to check whether the peak stress changes with refinement. You can revise an individual setting or confirm the plan as a whole.
 
-The skill produces two editable documents. The bundled templates and reference notes are in Chinese.
+The full workflow provides two editable planning documents before the solve. The templates and reference notes are in Chinese.
 
 - **FEA project specification.** Records the objective, geometry, operating conditions, and acceptance criteria. When a material grade is known, the skill can look up relevant properties and record their sources, units, and applicable conditions for review. [Markdown template](assets/FEA项目任务书.md) · [Word template](assets/FEA项目任务书.docx)
-- **Pre-solve plan.** Sets out modeling assumptions, element choices, meshing strategy, and field and history output requests. Each requested result is linked to the data the solver needs to save. [Preview template](assets/仿真方案预览.md) · [Abaqus and Ansys Mechanical examples](references/单元与输出设置.md)
+- **Pre-solve plan.** Links engineering questions to model decisions, variables, validation criteria and resource estimates. [Word](assets/仿真方案预览.docx) · [Markdown](assets/仿真方案预览.md) · [Abaqus and Ansys Mechanical examples](references/单元与输出设置.md)
 
 An engineer can ask which design is stiffer or whether displacement exceeds a limit. The skill uses that intent to propose an initial accuracy target for each quantity of interest. The report identifies where refinement or coarsening could help, which results it may affect, and the expected cost of another run. The engineer chooses whether to rerun.
 
-The mesh notes cover local refinement, transitions between fine and coarse meshes, shared interfaces, and sweep meshing. One worked case shows how to identify solid regions that still contain no volume elements after repeated meshing attempts. [Mesh notes and diagrams](references/mesh/abaqus_cae经验.md)
+The [mesh notes](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/experience/mesh/abaqus_cae经验.md) cover local refinement, transitions, shared interfaces and sweep meshing. The [study and cost utility](references/批量比较与成本估算.md) checks arithmetic for comparable results and historical usage. Engineering acceptance requires independent assessment of the underlying evidence.
+
+### Knowledge and community
+
+Use [local refinement guidance](references/网格分级与迭代.md) and compare quantities of interest. The [public collection](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json) covers literature, materials, engineering experience and reference problems. The [private library](references/知识库与收录.md) lives outside the package. [Project notebooks, individual findings and intake logs](references/私有经验归档.md) stay in the private library. The public collection contains reviewed summaries only. No content is shared unless the user explicitly approves a specific anonymized public draft. The project asks once after full delivery. Public issues are visible on submission. Maintainer review controls inclusion in the collection. See [contributions and notifications](references/社区投稿与审核.md).

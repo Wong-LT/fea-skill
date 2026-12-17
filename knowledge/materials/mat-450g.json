@@ -1,0 +1,90 @@
+{
+  "applies": "核对牌号、试样、温度、制造方式和取向后作为候选输入。",
+  "date": "2026-12-14",
+  "id": "mat-450g",
+  "kind": "materials",
+  "limits": "标称试样数据，不能直接推导各向同性本构、接触许用值或疲劳寿命。密度换 kg/m³ 时乘 1000。",
+  "material": "VICTREX PEEK 450G",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "厂商数据表，2026-03，第 1 页物理与力学性能、第 2 页热导率、第 3 页注 4 和 5",
+      "ref": "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450g.pdf?rev=bdb17c4fd0bf4c6f948d41a8ab5e3d7f"
+    }
+  ],
+  "status": "来源已定位，项目采用前复核",
+  "summary": "未增强 PEEK，注塑或挤出用粒料。保留原始单位、条件及温度依赖。",
+  "tags": [
+    "聚醚醚酮",
+    "PEEK",
+    "热塑性塑料",
+    "材料",
+    "模量",
+    "密度",
+    "热导率",
+    "23°C",
+    "450G",
+    "未增强"
+  ],
+  "title": "VICTREX PEEK 450G",
+  "use_as_allowable": false,
+  "values": [
+    {
+      "condition": "结晶态，原表未列温度",
+      "method": "ISO 1183",
+      "property": "密度",
+      "source": 1,
+      "unit": "g/cm³",
+      "value": 1.3
+    },
+    {
+      "condition": "23 °C，原表该行未指定测试方向",
+      "method": "ISO 527-1",
+      "property": "拉伸模量",
+      "source": 1,
+      "unit": "MPa",
+      "value": 4000
+    },
+    {
+      "condition": "23 °C，原表该行未指定测试方向",
+      "method": "ISO 178",
+      "property": "弯曲模量",
+      "source": 1,
+      "unit": "MPa",
+      "value": 3800
+    },
+    {
+      "condition": "23 °C，平均",
+      "method": "ISO 22007-4",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 0.29
+    },
+    {
+      "condition": "23 °C，沿流动方向",
+      "method": "ISO 22007-4",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 0.32
+    },
+    {
+      "condition": "23 °C，屈服",
+      "method": "ISO 527-2",
+      "property": "拉伸屈服应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 98
+    },
+    {
+      "condition": "23 °C，试样名义值",
+      "method": "ISO 604",
+      "property": "压缩应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 125
+    }
+  ],
+  "version": "1"
+}

@@ -1,5 +1,5 @@
 {
-  "edition": "2026.12.17.1",
+  "edition": "2026.12.17.2",
   "records": [
     {
       "files": {},
@@ -23,6 +23,231 @@
     {
       "files": {},
       "grade": null,
+      "id": "lit-goal2001",
+      "kind": "literature",
+      "path": "literature/lit-goal2001.json",
+      "related": [],
+      "sha256": "b39530a81480fce596bbaa754aae72e33fec97bca8c82dacf50c6884d292c883",
+      "summary": "全局范数的误差不必与关注量的误差同步。按目标量处理局部残差和敏感性。",
+      "tags": [
+        "目标量",
+        "残差",
+        "后验",
+        "DWR",
+        "自适应",
+        "有限元"
+      ],
+      "title": "An optimal control approach to a posteriori error estimation in finite element methods",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-hertz",
+      "kind": "literature",
+      "path": "literature/lit-hertz.json",
+      "related": [],
+      "sha256": "0403a33687ab386bef23ff9c3e1f3dc850681527d8c97d0afd6f029e6e03bd87",
+      "summary": "两个平行弹性圆柱可比较接触带、压力分布与近表层应力，需核对接触约束及穿透。",
+      "tags": [
+        "赫兹",
+        "Hertz",
+        "圆柱",
+        "接触",
+        "压力"
+      ],
+      "title": "The Hertz contact problem",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-holes2016",
+      "kind": "literature",
+      "path": "literature/lit-holes2016.json",
+      "related": [],
+      "sha256": "97dc43b4cbdbf7197a6b583c63aa0f6226bfd0ad02fb5e944ed5ef1eadd71342",
+      "summary": "利用孔几何与分析信息设定解前局部尺寸分布，再与解后细化结合。",
+      "tags": [
+        "圆孔",
+        "开孔",
+        "先验",
+        "网格",
+        "过渡"
+      ],
+      "title": "A new approach to automatic and a priori mesh adaptation around circular holes for finite element analysis",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-lug",
+      "kind": "literature",
+      "path": "literature/lit-lug.json",
+      "related": [],
+      "sha256": "ea42fe29a9e699a85c25473cc53e1baabc392e49cc0e87c0824a079270daf58b",
+      "summary": "位移、孔边应力与连接尖角的峰值具有不同细化趋势。全局细化可与针对孔边的局部方案对照。",
+      "tags": [
+        "吊耳",
+        "孔边",
+        "收敛",
+        "奇异性",
+        "网格"
+      ],
+      "title": "Mesh convergence · connecting lug",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-memory",
+      "kind": "literature",
+      "path": "literature/lit-memory.json",
+      "related": [],
+      "sha256": "a8e444fc8fc0ae572f367ea22341ca13de6a8ec7c10b8a53666dbd96fd389e02",
+      "summary": "区分最低内存和减少磁盘 I/O 的内存估计，结合实测余量评估工作盘与临时盘。",
+      "tags": [
+        "资源",
+        "内存",
+        "磁盘",
+        "datacheck",
+        "scratch",
+        "CPU"
+      ],
+      "title": "Managing Memory and Disk Resources",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-reduced",
+      "kind": "literature",
+      "path": "literature/lit-reduced.json",
+      "related": [],
+      "sha256": "74a4afe385a298823f77ed9bab321aa25ec78b6e08a5a3528700debf68f7e5d7",
+      "summary": "线性减缩积分单元的弯曲表现对厚度离散敏感，检查沙漏模式与端部位移。",
+      "tags": [
+        "C3D8R",
+        "C3D20R",
+        "弯曲",
+        "减缩积分",
+        "沙漏"
+      ],
+      "title": "Reduced integration",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-vv10",
+      "kind": "literature",
+      "path": "literature/lit-vv10.json",
+      "related": [],
+      "sha256": "8f650ec0602ae8a605fb692b543f00f1a643d93b94da9406a0271ccf8f5eb279",
+      "summary": "将数值核查、模型与实物对照及不确定性分开处理。",
+      "tags": [
+        "验证",
+        "校核",
+        "不确定性",
+        "ASME",
+        "可信度"
+      ],
+      "title": "V&V 10 · Standard for Verification and Validation in Computational Solid Mechanics",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "lit-zz1987",
+      "kind": "literature",
+      "path": "literature/lit-zz1987.json",
+      "related": [],
+      "sha256": "780ca59315d6d70a7aebc311aa30289ad20fcdb27c784100e00b977961cf9a49",
+      "summary": "用后验误差估计指导局部重划，兼顾整体能量范数与局部误差信息。",
+      "tags": [
+        "后验",
+        "自适应",
+        "网格",
+        "误差",
+        "ZZ"
+      ],
+      "title": "A simple error estimator and adaptive procedure for practical engineerng analysis",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "mat-450ca30",
+      "kind": "materials",
+      "path": "materials/mat-450ca30.json",
+      "related": [],
+      "sha256": "c35b94fc2b9b08d945d0e0bf08f5fc4a1d84be857f441b5a2e01be1e7324374c",
+      "summary": "30% 碳纤维增强 PEEK，注塑或挤出用粒料。保留原始单位、条件及温度依赖。",
+      "tags": [
+        "聚醚醚酮",
+        "PEEK",
+        "热塑性塑料",
+        "材料",
+        "模量",
+        "密度",
+        "热导率",
+        "23°C",
+        "450CA30",
+        "CF/PEEK",
+        "碳纤维"
+      ],
+      "title": "VICTREX PEEK 450CA30",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "mat-450g",
+      "kind": "materials",
+      "path": "materials/mat-450g.json",
+      "related": [],
+      "sha256": "59a96621ebf2752908542a4210768597c1583ba8beff06b8fda62418865b378f",
+      "summary": "未增强 PEEK，注塑或挤出用粒料。保留原始单位、条件及温度依赖。",
+      "tags": [
+        "聚醚醚酮",
+        "PEEK",
+        "热塑性塑料",
+        "材料",
+        "模量",
+        "密度",
+        "热导率",
+        "23°C",
+        "450G",
+        "未增强"
+      ],
+      "title": "VICTREX PEEK 450G",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "mat-6082",
+      "kind": "materials",
+      "path": "materials/mat-6082.json",
+      "related": [],
+      "sha256": "911cd2eae7889a93ff3b521e033a4106082fc32c7efd0c962d4eb08da0c75757",
+      "summary": "挤压型材的物性，导热率区分 T4 与 T6。",
+      "tags": [
+        "铝",
+        "铝合金",
+        "6082",
+        "T4",
+        "T6",
+        "弹性模量",
+        "密度",
+        "热导率"
+      ],
+      "title": "Hydro EN AW-6082 挤压铝合金",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
       "id": "mat-abs-reference-static",
       "kind": "materials",
       "path": "materials/mat-abs-reference-static.json",
@@ -37,6 +262,30 @@
         "热塑性塑料"
       ],
       "title": "冲击建模中的 ABS 静态参考值",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "mat-sanmac-304l",
+      "kind": "materials",
+      "path": "materials/mat-sanmac-304l.json",
+      "related": [],
+      "sha256": "649cd06ec6e64b04969fa599bf2f8cf23c9e9bd12145dcd05fd114411d139318",
+      "summary": "温度相关的弹性模量、导热率及比热容摘录。",
+      "tags": [
+        "钢",
+        "不锈钢",
+        "奥氏体",
+        "304L",
+        "304",
+        "密度",
+        "模量",
+        "热导率",
+        "比热容",
+        "温度"
+      ],
+      "title": "Alleima Sanmac 304/304L",
       "version": "1"
     },
     {
@@ -226,6 +475,28 @@
         "力平衡"
       ],
       "title": "分别核对支反力、接触合力与压力积分",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": "B",
+      "id": "contact-pressure",
+      "kind": "experience",
+      "path": "experience/contact-pressure.json",
+      "related": [
+        "lit-hertz",
+        "bench-hertz"
+      ],
+      "sha256": "1a3331618231819905827586c4b0e8d8acfc4d1dac7e6d555f8f4cc426c03d55",
+      "summary": "先检查接触区域和反力，再对比接触全宽、压力分布、峰位及穿透。刚度稳定不能单独证明局部压力已稳定。",
+      "tags": [
+        "接触",
+        "赫兹",
+        "压力",
+        "穿透",
+        "刚度"
+      ],
+      "title": "接触压力与变形分开验收",
       "version": "1"
     },
     {
@@ -516,6 +787,46 @@
       "version": "1"
     },
     {
+      "files": {
+        "mesh/abaqus_cae经验.md": "8b268b3c3adf9a3a81d372757f496ebd1bbecfb7ca5f9546504a4fcfb82d8aaf",
+        "mesh/figures/coverage-local-pair.png": "ee33186044f82a056d4be14f9fd438327a9b5ae328b99a74412f8c6b29672ac6",
+        "mesh/figures/hole-mesh.svg": "a9de2ef1ad660acea5eea0295912cae1ec25b70ddc554457aa2ca724677cb8ec",
+        "mesh/figures/persistent-coverage.svg": "1abbb8fe5a91b1fcbc5ccea177688855b63d775344113e32f3e66a289f438cf2",
+        "mesh/figures/shared-edge.svg": "98482170adc1271d0f2def9553263a323dd9743ed9c3ef84bb69742b5b718158",
+        "mesh/figures/transition-local.png": "87f302e8ba6dd583e5e5952c7816c7d620edf671264d6fb2460d79b1a86beaef",
+        "mesh/figures/transition-patterns.svg": "3c7ff6c879052daa802e64f5f8b5c94a9b51ae8c95c75fb66be32220d4abe2f4",
+        "mesh/相邻解变化参考.md": "1abe4f8205fd60e55146610a7b452c1f3f2fd0928e768688f370f7faed2e007d"
+      },
+      "grade": "C",
+      "id": "mesh",
+      "kind": "experience",
+      "path": "experience/mesh.json",
+      "related": [
+        "lit-lug",
+        "lit-zz1987"
+      ],
+      "sha256": "e1759d200851efcf81dc871712acdfedbd3d4dff173d8845c8e8c84c90d3c393",
+      "summary": "布种、覆盖、过渡、偏置、扫掠、共享面和物理选区。含历史反复缺块的定位步骤、局部裁图与通用示意。 附判断相邻解变化的经验参考。",
+      "tags": [
+        "网格",
+        "mesh",
+        "分区",
+        "体单元",
+        "过渡",
+        "缺块",
+        "孔",
+        "边链",
+        "Sweep",
+        "共节点",
+        "共享面",
+        "精度",
+        "相邻解",
+        "敏感性"
+      ],
+      "title": "Abaqus/CAE 网格操作与局部案例",
+      "version": "2"
+    },
+    {
       "files": {},
       "grade": "C",
       "id": "mount-footprint-sensitivity",
@@ -702,6 +1013,28 @@
     },
     {
       "files": {},
+      "grade": "D",
+      "id": "solver-resources",
+      "kind": "experience",
+      "path": "experience/solver-resources.json",
+      "related": [
+        "lit-memory"
+      ],
+      "sha256": "e1e5ddd9f5810a54fbf759c19ae3e7445bbc80b2a5d116ae688e096640db5f96",
+      "summary": "核对同类运行记录。检查阶段的内存列用于估算，运行时另看可用内存、临时卷峰值和输出增长。",
+      "tags": [
+        "内存",
+        "磁盘",
+        "资源",
+        "scratch",
+        "datacheck",
+        "监测"
+      ],
+      "title": "区分内存需求估计与实际占用",
+      "version": "1"
+    },
+    {
+      "files": {},
       "grade": "B",
       "id": "taper-end-load-path",
       "kind": "experience",
@@ -716,6 +1049,70 @@
         "端面间距"
       ],
       "title": "先查预紧力是否绕过了锥面",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "bench-cantilever",
+      "kind": "benchmarks",
+      "path": "benchmarks/bench-cantilever.json",
+      "related": [
+        "lit-reduced"
+      ],
+      "sha256": "211ae0713f2d4a960e50b963a38883296d9579b905029e067c0185f6302a457e",
+      "summary": "检查挠度、反力和支座反力矩的单位与量级。",
+      "tags": [
+        "悬臂梁",
+        "刚度",
+        "位移",
+        "手算",
+        "弯曲"
+      ],
+      "title": "等截面悬臂梁端部横向载荷",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "bench-hertz",
+      "kind": "benchmarks",
+      "path": "benchmarks/bench-hertz.json",
+      "related": [
+        "lit-hertz"
+      ],
+      "sha256": "81022c7e6628e1315e75f96dfe17d6fc0ea93da5329203539bdb3f6109b9ffd6",
+      "summary": "检查接触半宽、峰值压力和压力积分，记录单位轴向长度的法向载荷。",
+      "tags": [
+        "赫兹",
+        "Hertz",
+        "接触",
+        "线接触",
+        "圆柱"
+      ],
+      "title": "两平行圆柱赫兹线接触",
+      "version": "1"
+    },
+    {
+      "files": {},
+      "grade": null,
+      "id": "bench-kirsch",
+      "kind": "benchmarks",
+      "path": "benchmarks/bench-kirsch.json",
+      "related": [
+        "lit-holes2016",
+        "lit-lug"
+      ],
+      "sha256": "4b53e369292f106c5b73d1fa35164ec1a517ced75a8664ca7a179a18eaa479c3",
+      "summary": "校核孔边最大环向应力和峰值方位，远场应力使用远离圆孔的全截面名义值。",
+      "tags": [
+        "孔边",
+        "Kirsch",
+        "应力集中",
+        "圆孔",
+        "平板"
+      ],
+      "title": "无限板圆孔单向拉伸",
       "version": "1"
     },
     {

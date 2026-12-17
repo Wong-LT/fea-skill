@@ -1,0 +1,29 @@
+{
+  "applies": "含孔零件的网格选区",
+  "author": "J.-C. Cuillière, V. François, R. Lacroix",
+  "date": "2026-12-14",
+  "doi": "10.1016/j.cad.2016.03.004",
+  "id": "lit-holes2016",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "仅作方法线索，查阅记录未覆盖所有数值和验证案例。",
+  "read_scope": "Computer-Aided Design 77, 18–45，作者稿摘要与开篇",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Computer-Aided Design 77, 18–45，作者稿摘要与开篇",
+      "ref": "https://depot-e.uqtr.ca/id/eprint/9614/1/CUILLIERE_JC_13_POST.pdf"
+    }
+  ],
+  "summary": "利用孔几何与分析信息设定解前局部尺寸分布，再与解后细化结合。",
+  "tags": [
+    "圆孔",
+    "开孔",
+    "先验",
+    "网格",
+    "过渡"
+  ],
+  "title": "A new approach to automatic and a priori mesh adaptation around circular holes for finite element analysis",
+  "version": "1",
+  "year": "2016"
+}

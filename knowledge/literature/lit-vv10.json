@@ -1,0 +1,29 @@
+{
+  "applies": "确定工程证据和适用边界",
+  "author": "ASME",
+  "date": "2026-12-14",
+  "doi": null,
+  "id": "lit-vv10",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "未核读标准全文，不能据此声称符合标准。",
+  "read_scope": "标准出版页范围说明",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "标准出版页范围说明",
+      "ref": "https://www.asme.org/codes-standards/find-codes-standards/standard-for-verification-and-validation-in-computational-solid-mechanics/2019"
+    }
+  ],
+  "summary": "将数值核查、模型与实物对照及不确定性分开处理。",
+  "tags": [
+    "验证",
+    "校核",
+    "不确定性",
+    "ASME",
+    "可信度"
+  ],
+  "title": "V&V 10 · Standard for Verification and Validation in Computational Solid Mechanics",
+  "version": "1",
+  "year": "2019（R2025）"
+}

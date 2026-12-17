@@ -1,0 +1,30 @@
+{
+  "applies": "Abaqus/Standard 计划与风险提示",
+  "date": "2026-12-14",
+  "grade": "D",
+  "grade_basis": "待在当前机器和当前问题上校准，未给出固定预算。",
+  "id": "solver-resources",
+  "kind": "experience",
+  "limits": "磁盘整体波动不能直接归为单一作业的峰值。",
+  "related": [
+    "lit-memory"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "内存估计及作业资源说明",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXCRefMap/simaexc-c-memory.htm"
+    }
+  ],
+  "summary": "核对同类运行记录。检查阶段的内存列用于估算，运行时另看可用内存、临时卷峰值和输出增长。",
+  "tags": [
+    "内存",
+    "磁盘",
+    "资源",
+    "scratch",
+    "datacheck",
+    "监测"
+  ],
+  "title": "区分内存需求估计与实际占用",
+  "version": "1"
+}

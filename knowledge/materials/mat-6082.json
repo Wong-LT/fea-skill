@@ -1,0 +1,72 @@
+{
+  "applies": "核对牌号、试样、温度、制造方式和取向后作为候选输入。",
+  "date": "2026-12-14",
+  "id": "mat-6082",
+  "kind": "materials",
+  "limits": "不外推至铸造件或不同状态的强度。近似独立的表列模量不要同时作为过约束本构输入。",
+  "material": "Hydro EN AW-6082 挤压铝合金",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Hydro 6082 Rev.4，2023-03，第 2 页物性表",
+      "ref": "https://www.hydro.com/globalassets/08-about-hydro/hydro-worldwide/austria/nenzing/alloy-data-sheets/hydro-en-aw-6082.pdf"
+    }
+  ],
+  "status": "来源已定位，项目采用前复核",
+  "summary": "挤压型材的物性，导热率区分 T4 与 T6。",
+  "tags": [
+    "铝",
+    "铝合金",
+    "6082",
+    "T4",
+    "T6",
+    "弹性模量",
+    "密度",
+    "热导率"
+  ],
+  "title": "Hydro EN AW-6082 挤压铝合金",
+  "use_as_allowable": false,
+  "values": [
+    {
+      "condition": "挤压型材，原表未分状态",
+      "method": "厂商物性表",
+      "property": "弹性模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 70
+    },
+    {
+      "condition": "挤压型材，原表未分状态",
+      "method": "厂商物性表",
+      "property": "剪切模量",
+      "source": 1,
+      "unit": "GPa",
+      "value": 26
+    },
+    {
+      "condition": "挤压型材，原表未列温度",
+      "method": "厂商物性表",
+      "property": "密度",
+      "source": 1,
+      "unit": "g/cm³",
+      "value": 2.71
+    },
+    {
+      "condition": "T4",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 150
+    },
+    {
+      "condition": "T6",
+      "method": "厂商物性表",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 172
+    }
+  ],
+  "version": "1"
+}

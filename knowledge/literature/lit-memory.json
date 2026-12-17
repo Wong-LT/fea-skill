@@ -1,0 +1,30 @@
+{
+  "applies": "Abaqus/Standard 资源规划",
+  "author": "Dassault Systèmes",
+  "date": "2026-12-14",
+  "doi": null,
+  "id": "lit-memory",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "估计值不等同于进程实测峰值、耗时或可用空间保证。",
+  "read_scope": "资源管理与 .dat 内存估计列说明",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "资源管理与 .dat 内存估计列说明",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEEXCRefMap/simaexc-c-memory.htm"
+    }
+  ],
+  "summary": "区分最低内存和减少磁盘 I/O 的内存估计，结合实测余量评估工作盘与临时盘。",
+  "tags": [
+    "资源",
+    "内存",
+    "磁盘",
+    "datacheck",
+    "scratch",
+    "CPU"
+  ],
+  "title": "Managing Memory and Disk Resources",
+  "version": "1",
+  "year": "2025"
+}

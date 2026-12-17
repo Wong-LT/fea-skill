@@ -1,0 +1,115 @@
+{
+  "applies": "核对牌号、试样、温度、制造方式和取向后作为候选输入。",
+  "date": "2026-12-14",
+  "id": "mat-450ca30",
+  "kind": "materials",
+  "limits": "标称试样数据，不能直接推导各向同性本构、接触许用值或疲劳寿命。密度换 kg/m³ 时乘 1000。",
+  "material": "VICTREX PEEK 450CA30",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "厂商数据表，2026-03，第 1 页物理与力学性能、第 2 页热导率、第 3 页注 4 和 5",
+      "ref": "https://www.victrex.com/-/media/downloads/datasheets/victrex_tds_450ca30.pdf?rev=53cf191b3eff4ce492f42c1ef49565ff"
+    }
+  ],
+  "status": "来源已定位，项目采用前复核",
+  "summary": "30% 碳纤维增强 PEEK，注塑或挤出用粒料。保留原始单位、条件及温度依赖。",
+  "tags": [
+    "聚醚醚酮",
+    "PEEK",
+    "热塑性塑料",
+    "材料",
+    "模量",
+    "密度",
+    "热导率",
+    "23°C",
+    "450CA30",
+    "CF/PEEK",
+    "碳纤维"
+  ],
+  "title": "VICTREX PEEK 450CA30",
+  "use_as_allowable": false,
+  "values": [
+    {
+      "condition": "结晶态，原表未列温度",
+      "method": "ISO 1183",
+      "property": "密度",
+      "source": 1,
+      "unit": "g/cm³",
+      "value": 1.4
+    },
+    {
+      "condition": "23 °C，原表该行未指定测试方向",
+      "method": "ISO 527-1",
+      "property": "拉伸模量",
+      "source": 1,
+      "unit": "MPa",
+      "value": 28000
+    },
+    {
+      "condition": "23 °C，原表该行未指定测试方向",
+      "method": "ISO 178",
+      "property": "弯曲模量",
+      "source": 1,
+      "unit": "MPa",
+      "value": 24000
+    },
+    {
+      "condition": "23 °C，平均",
+      "method": "ISO 22007-4",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 0.95
+    },
+    {
+      "condition": "23 °C，沿流动方向",
+      "method": "ISO 22007-4",
+      "property": "热导率",
+      "source": 1,
+      "unit": "W/(m·K)",
+      "value": 2.0
+    },
+    {
+      "condition": "23 °C，试样断裂",
+      "method": "ISO 527-2",
+      "property": "拉伸断裂应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 265
+    },
+    {
+      "condition": "125 °C，试样断裂",
+      "method": "ISO 527-2",
+      "property": "拉伸断裂应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 160
+    },
+    {
+      "condition": "175 °C，试样断裂",
+      "method": "ISO 527-2",
+      "property": "拉伸断裂应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 85
+    },
+    {
+      "condition": "275 °C，试样断裂",
+      "method": "ISO 527-2",
+      "property": "拉伸断裂应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 50
+    },
+    {
+      "condition": "23 °C，试样名义值",
+      "method": "ISO 604",
+      "property": "压缩应力",
+      "source": 1,
+      "unit": "MPa",
+      "value": 320
+    }
+  ],
+  "version": "1"
+}

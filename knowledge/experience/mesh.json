@@ -1,0 +1,53 @@
+{
+  "applies": "方法和局部诊断",
+  "date": "2026-12-17",
+  "files": [
+    "mesh/abaqus_cae经验.md",
+    "mesh/figures/coverage-local-pair.png",
+    "mesh/figures/hole-mesh.svg",
+    "mesh/figures/persistent-coverage.svg",
+    "mesh/figures/shared-edge.svg",
+    "mesh/figures/transition-local.png",
+    "mesh/figures/transition-patterns.svg",
+    "mesh/相邻解变化参考.md"
+  ],
+  "grade": "C",
+  "grade_basis": "来自已公开的局部操作记录与教学示意，未作完整实物验证。",
+  "id": "mesh",
+  "kind": "experience",
+  "limits": "各案例的验证范围分别以原文为准，不能直接作为实际载荷验收。",
+  "related": [
+    "lit-lug",
+    "lit-zz1987"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "已公开手册及图件",
+      "ref": "https://github.com/Wong-LT/fea-skill/blob/29e2654ca04dce13c7b5287da2fe1d4960529c69/references/mesh/abaqus_cae%E7%BB%8F%E9%AA%8C.md"
+    },
+    {
+      "ref": "urn:fea:mesh",
+      "location": "相邻解变化参考，维护者给出的经验建议，非规范限值"
+    }
+  ],
+  "summary": "布种、覆盖、过渡、偏置、扫掠、共享面和物理选区。含历史反复缺块的定位步骤、局部裁图与通用示意。 附判断相邻解变化的经验参考。",
+  "tags": [
+    "网格",
+    "mesh",
+    "分区",
+    "体单元",
+    "过渡",
+    "缺块",
+    "孔",
+    "边链",
+    "Sweep",
+    "共节点",
+    "共享面",
+    "精度",
+    "相邻解",
+    "敏感性"
+  ],
+  "title": "Abaqus/CAE 网格操作与局部案例",
+  "version": "2"
+}

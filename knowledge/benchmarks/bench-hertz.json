@@ -1,0 +1,49 @@
+{
+  "applies": "长平行圆柱、外接、各向同性线弹性、无摩擦、接触带远小于半径，忽略端部效应。",
+  "date": "2026-12-14",
+  "expected": {
+    "E_star_MPa": 115384.61538461539,
+    "R_star_mm": 10,
+    "half_width_mm": 0.10504638366473201,
+    "pmax_MPa": 606.0368288349923,
+    "width_mm": 0.21009276732946403
+  },
+  "id": "bench-hertz",
+  "inputs": {
+    "E1_MPa": 210000,
+    "E2_MPa": 210000,
+    "R1_mm": 20,
+    "R2_mm": 20,
+    "line_load_N_per_mm": 100,
+    "nu1": 0.3,
+    "nu2": 0.3
+  },
+  "kind": "benchmarks",
+  "limits": "教学参数独立选取。有限长度、塑性、粗糙、黏弹或明显共形接触时需要其他校核。",
+  "method": "1/R*=1/R₁+1/R₂，1/E*=(1−ν₁²)/E₁+(1−ν₂²)/E₂，b=√(4qR*/(πE*))，p₀=2q/(πb)。在 |x|≤b 上 p=p₀√(1−(x/b)²)。",
+  "related": [
+    "lit-hertz"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "相同圆柱的理想化与压力分布",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-hertzcontact.htm"
+    },
+    {
+      "location": "Elastic contact stress formulae，线接触公式表",
+      "ref": "https://teaching.eng.cam.ac.uk/system/files/P2A2006M3C003.pdf"
+    }
+  ],
+  "status": "理论基准。未运行有限元求解，未进行实物验证。",
+  "summary": "检查接触半宽、峰值压力和压力积分，记录单位轴向长度的法向载荷。",
+  "tags": [
+    "赫兹",
+    "Hertz",
+    "接触",
+    "线接触",
+    "圆柱"
+  ],
+  "title": "两平行圆柱赫兹线接触",
+  "version": "1"
+}

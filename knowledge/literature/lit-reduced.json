@@ -1,0 +1,29 @@
+{
+  "applies": "小变形规则梁及类似单元选择",
+  "author": "Dassault Systèmes",
+  "date": "2026-12-14",
+  "doi": null,
+  "id": "lit-reduced",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "算例结果仅对其网格、公式、载荷和目标量成立。",
+  "read_scope": "Abaqus 教学指南，表 1 与弯曲讨论",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Abaqus 教学指南，表 1 与弯曲讨论",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmreduced.htm"
+    }
+  ],
+  "summary": "线性减缩积分单元的弯曲表现对厚度离散敏感，检查沙漏模式与端部位移。",
+  "tags": [
+    "C3D8R",
+    "C3D20R",
+    "弯曲",
+    "减缩积分",
+    "沙漏"
+  ],
+  "title": "Reduced integration",
+  "version": "1",
+  "year": "2025"
+}

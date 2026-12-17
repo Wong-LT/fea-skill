@@ -1,0 +1,73 @@
+name: "贡献可公开的有限元经验"
+description: "提交去标识化的经验、材料来源或验证案例供维护者审核。提交后立即公开。"
+title: "[经验投稿] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **本页向互联网公开。** 维护者审核决定是否收录，不能隐藏已提交的内容。GitHub 账号可见，即使知识条目不署名。
+        仅粘贴已检查的文字。不要上传原始文件、日志、截图、个人资料、企业信息、未授权数据或凭据。
+  - type: dropdown
+    id: category
+    attributes:
+      label: "贡献类别"
+      options:
+        - "文献"
+        - "材料"
+        - "仿真经验"
+        - "验证算例"
+        - "综合"
+    validations:
+      required: true
+  - type: textarea
+    id: context
+    attributes:
+      label: "适用对象与工况"
+      description: "给通用对象、过程、软件与版本，省略真实项目编号和专有尺寸。"
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: "问题与现象"
+      description: "可提交失败经验。描述可复核的现象和对原目标的影响。"
+    validations:
+      required: true
+  - type: textarea
+    id: method
+    attributes:
+      label: "处理方法"
+      description: "说明比较条件、改动因素和复现过程。"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: "验证依据与结果"
+      description: "使用可公开的文献题名或 DOI、理论依据、同口径差异和单位。注明实际验证范围。"
+    validations:
+      required: true
+  - type: textarea
+    id: limits
+    attributes:
+      label: "局限与反例"
+    validations:
+      required: true
+  - type: dropdown
+    id: credit
+    attributes:
+      label: "署名方式"
+      options:
+        - "知识条目不署名"
+        - "采用投稿账号名"
+    validations:
+      required: true
+  - type: checkboxes
+    id: consent
+    attributes:
+      label: "公开授权"
+      options:
+        - label: "我已检查本次标题与全部内容，确认有权公开并同意在 GitHub 公开显示。"
+          required: true
+        - label: "我同意维护者在公共知识库中整理、引用与分发本次投稿。"
+          required: true

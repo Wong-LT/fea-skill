@@ -1,0 +1,29 @@
+{
+  "applies": "线弹性、小接触区、无摩擦的基准",
+  "author": "Dassault Systèmes",
+  "date": "2026-12-14",
+  "doi": null,
+  "id": "lit-hertz",
+  "integrity": "已核对所列出版方或机构页面的指定范围。引用前复查版本与更正，撤稿状态未穷尽核验，不预填期刊分区。",
+  "kind": "literature",
+  "limits": "有限长度端部效应和材料非线性超出该理论基准。",
+  "read_scope": "Abaqus Benchmarks，Problem description 与 Results and discussion",
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Abaqus Benchmarks，Problem description 与 Results and discussion",
+      "ref": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEBMKRefMap/simabmk-c-hertzcontact.htm"
+    }
+  ],
+  "summary": "两个平行弹性圆柱可比较接触带、压力分布与近表层应力，需核对接触约束及穿透。",
+  "tags": [
+    "赫兹",
+    "Hertz",
+    "圆柱",
+    "接触",
+    "压力"
+  ],
+  "title": "The Hertz contact problem",
+  "version": "1",
+  "year": "2025"
+}

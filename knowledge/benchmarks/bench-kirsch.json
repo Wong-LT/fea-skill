@@ -1,0 +1,39 @@
+{
+  "applies": "无限大、无孔壁载荷、均匀各向同性线弹性板，x 向远场拉伸。",
+  "date": "2026-12-14",
+  "expected": {
+    "Kt": 3,
+    "hoop_at_0_MPa": -10,
+    "hoop_at_90_MPa": 30
+  },
+  "id": "bench-kirsch",
+  "inputs": {
+    "far_field_MPa": 10,
+    "radius_mm": 5
+  },
+  "kind": "benchmarks",
+  "limits": "有限板应做边界距离分析，净截面名义应力口径不同。孔边切向应力不能与任意位置的 Mises 峰值混用。",
+  "method": "在孔壁 r=a 处代入 Kirsch 解，σθθ=σ∞(1−2 cos(2θ))，θ 从 x 轴量起。",
+  "related": [
+    "lit-holes2016",
+    "lit-lug"
+  ],
+  "scope": "public",
+  "sources": [
+    {
+      "location": "Analytical solution，环向应力式",
+      "ref": "https://docs.itascacg.com/itasca950/3dec/docproject/source/examples/CylindricalHoleInAnIEM.html"
+    }
+  ],
+  "status": "理论基准。未运行有限元求解，未进行实物验证。",
+  "summary": "校核孔边最大环向应力和峰值方位，远场应力使用远离圆孔的全截面名义值。",
+  "tags": [
+    "孔边",
+    "Kirsch",
+    "应力集中",
+    "圆孔",
+    "平板"
+  ],
+  "title": "无限板圆孔单向拉伸",
+  "version": "1"
+}
