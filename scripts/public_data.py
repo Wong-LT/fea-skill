@@ -36,9 +36,13 @@ def download(rel, limit):
 
 
 def cache_root():
-    # Fixed data-only location, independent of CODEX_HOME and the active project.
-    root = Path.home().resolve() / ".fea-skill" / "public-cache"
-    need(root.resolve() == root, "redirected public cache")
+    # Cache lives in the system user cache, never in the installed skill.
+    location = os.environ.get("LOCALAPPDATA" if os.name == "nt" else "XDG_CACHE_HOME")
+    parent = Path(location) if location else Path.home()/".cache"
+    need(parent.is_absolute() and not str(parent).startswith(("//",chr(92)*2)), "local cache required")
+    root = parent / "fea-skill" / "public-cache"
+    need(root.resolve() == root and not root.is_relative_to(kb.PACKAGE)
+         and not kb.PACKAGE.is_relative_to(root), "unexpected public cache location")
     return root
 
 
@@ -208,6 +212,8 @@ def choose(bundled, mode=None, force=False, fetch=download, cache=None, private=
                 raw = fetch("index.json", MAX_INDEX)
                 idx = kb.parse_bytes(raw)
                 if local and idx == local:
+                    if force and mode == "auto" and root == bundled:
+                        root = install(cache,raw,idx,plan(idx),root,fetch)
                     state = "current"
                 else:
                     files = plan(idx,local)
