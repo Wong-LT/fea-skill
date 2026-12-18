@@ -7,6 +7,11 @@ param(
     [ValidateRange(1,1024)][int]$Cpus,
     [string]$Abaqus,
     [ValidateRange(1,2147483647)][int]$MemoryMB,
+    [ValidateSet('Low','Medium','High')][string]$ResourceTier='Medium',
+    [ValidateLength(1,240)][string]$StudyKey,
+    [ValidateRange(1,1024)][int]$CpuLimit,
+    [ValidateRange(1,1024)][int]$InitialCpus,
+    [ValidateRange(1,2147483647)][int]$DemandMiB,
     [string]$JobName,
     [string]$NumberingRoot,
     [ValidateSet('Auto','Standard','Explicit')][string]$Solver='Auto',
@@ -37,7 +42,16 @@ param(
 $ErrorActionPreference='Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'This launcher requires Windows.' }
 . (Join-Path $PSScriptRoot 'Abaqus.Common.ps1')
-if (!$Cpus -or !$MemoryMB) { throw 'Supply the proposed -Cpus and -MemoryMB. Inspect the host with Get-FeaResourceSnapshot first.' }
+. (Join-Path $PSScriptRoot 'AdaptiveResources.ps1')
+$advice=$null
+if ((!$Cpus -or !$MemoryMB) -and !($PlanOnly -and $StudyKey)) {
+    throw 'Pass reviewed -Cpus and -MemoryMB, or preview with -PlanOnly -StudyKey -CpuLimit.'
+}
+if ($StudyKey -and (!$CpuLimit -or [string]::IsNullOrWhiteSpace($StudyKey))) {
+    throw 'Specify a comparison group and a CPU allowance including license constraints.'
+}
+if ($CpuLimit -and $Cpus -gt $CpuLimit) { throw 'CPU allowance exceeded.' }
+if ($StudyKey -and !$PSBoundParameters.ContainsKey('MemoryReserveMiB')) { $MemoryReserveMiB=4096 }
 if ($PlanOnly -and $ExpectedPlanSha256) { throw 'Use -PlanOnly or -ExpectedPlanSha256, not both.' }
 $legacy = !$PlanOnly -and !$ExpectedPlanSha256
 if ($legacy) {
@@ -183,7 +197,33 @@ if($UserSubroutine){
     Add-FeaFile $ctx $UserSubroutine 'user-subroutine'
     $warn.Add('Check compiler, ABI and any include files or libraries. Only submit reviewed, trusted code.')
 }
+if ($StudyKey -and ($DataCheck -or $ctx.Restart)) {
+    throw 'Use independently reviewed settings for diagnostics and restarts.'
+}
+if ($StudyKey -and $PlanOnly) {
+    $machine=Get-FeaResourceSnapshot
+    $budget=Get-FeaMemoryBudget $machine $ResourceTier $MemoryReserveMiB
+    $folder=Get-FeaHistoryFolder $machine $Solver $StudyKey
+    $history=@(if (Test-Path -LiteralPath $folder) {
+        foreach ($file in Get-ChildItem -LiteralPath $folder -Filter '*.json' -File) {
+            try { ConvertFrom-Json -InputObject ([IO.File]::ReadAllText($file.FullName)) }
+            catch { Write-Warning "Skipped unreadable local sample: $($file.Name)" }
+        }
+    })
+    if (!$InitialCpus) {
+        $InitialCpus=if ($Cpus) { $Cpus } else { [math]::Max(1.0,[math]::Ceiling($machine.Cores/2)) }
+    }
+    if (!$DemandMiB) { $DemandMiB=$MemoryMB }
+    $advice=Get-FeaResourceAdvice $machine $budget $CpuLimit $InitialCpus $DemandMiB `
+        $EstimatedMinimumMB $EstimatedMinimizeIoMB $history $Solver
+    if (!$Cpus) { $Cpus=$advice.Cpus }
+    if (!$MemoryMB) { $MemoryMB=$advice.MemoryMB }
+    if (!$MemoryMB) { throw 'No memory available within the selected budget.' }
+    foreach ($note in $advice.Review) { $warn.Add("Resource advice: $note") }
+}
 if ($Solver -eq 'Explicit') {
+    if ($StudyKey -and !$Domains) { $Domains=$Cpus }
+    if ($StudyKey -and !$ExplicitParallel) { $ExplicitParallel='Domain' }
     if ($StandardParallel -or $gpuSet) {throw 'StandardParallel and Gpus are for Standard. Omit both for Explicit.'}
     if ($Domains -and ($ctx.Restart -or ($Domains % $Cpus))) {throw 'Explicit domains must be a multiple of cpus. On restart omit Domains and verify the original domain settings.'}
 } elseif ($ExplicitParallel -or $Domains) { throw 'ExplicitParallel and Domains require Explicit.' }
@@ -253,6 +293,9 @@ $contract=[ordered]@{
     EstimatedWallMinutes=$EstimatedWallMinutes; RemainingBudgetMinutes=$RemainingBudgetMinutes
     RestartRead=$ctx.Restart; StepCount=$ctx.Starts
 }
+$contract.ResourceTier=$ResourceTier
+if ($StudyKey) { $contract.StudyKey=$StudyKey }
+if ($CpuLimit) { $contract.CpuLimit=$CpuLimit }
 $planDigest=Get-FeaStringHash (ConvertTo-Json -InputObject $contract -Depth 10 -Compress)
 $runRoot=Join-Path $work '.fea-runs'
 $journal=Join-Path $runRoot $JobName
@@ -267,12 +310,14 @@ function Get-FeaReadiness {
     if ($hostInfo.ActiveNative.Count) { $blocks.Add('An Abaqus native process is active. Verify ownership and wait; do not submit again.') }
     if ($Cpus -gt $hostInfo.Threads) { $blocks.Add('Requested CPUs exceed local logical processors.') }
     elseif($hostInfo.Cores -and $Cpus -gt $hostInfo.Cores){$warn.Add('More logical processors than physical cores requested. Check scaling and competing load.')}
+    $budget=Get-FeaMemoryBudget $hostInfo $ResourceTier $MemoryReserveMiB
+    if ($StudyKey -and $Cpus -gt $hostInfo.Cores) { $blocks.Add('Adaptive CPU count exceeds physical cores.') }
+    if ($MemoryMB -gt $budget.TierMiB) { $blocks.Add("Requested memory exceeds $ResourceTier tier ($($budget.TierMiB) MiB).") }
     if ($MemoryMB -gt $hostInfo.TotalMemoryMiB) { $blocks.Add('Requested memory limit exceeds the machine total.') }
     if ($hostInfo.AvailableMemoryMiB -lt $MinimumAvailableMiB) { $blocks.Add('Current available memory is below the planned floor.') }
     if($MemoryMB -lt $EstimatedMinimumMB){$blocks.Add('The planned memory limit is below the estimated minimum for Standard.')}
     if($MemoryMB+$MemoryReserveMiB -gt $hostInfo.AvailableMemoryMiB){
-        if($legacy){$warn.Add('The memory limit exceeds currently available RAM. Reassess headroom before submission.')}
-        else{$blocks.Add('Available RAM does not cover the planned memory limit and reserve.')}
+        $blocks.Add('Available RAM does not cover the planned memory limit and reserve.')
     }
     if($RemainingBudgetMinutes -and $EstimatedWallMinutes -gt $RemainingBudgetMinutes){
         $blocks.Add('The estimated wall time exceeds the remaining budget.')
@@ -292,12 +337,12 @@ function Get-FeaReadiness {
         $occupied=@(Get-ChildItem -LiteralPath $work -Force | Where-Object { ($_.Name.StartsWith($JobName+'.',[StringComparison]::OrdinalIgnoreCase) -and $_.FullName -ine $inp.FullName) -or $_.Extension -eq '.lck' })
         if($occupied.Count){$blocks.Add('Conflicting job files or an existing solver lock in the working directory.')}
     }
-    [pscustomobject][ordered]@{Ready=($blocks.Count -eq 0); Blockers=$blocks.ToArray(); Machine=$hostInfo; Volumes=$volumes}
+    [pscustomobject][ordered]@{Ready=($blocks.Count -eq 0); Blockers=$blocks.ToArray(); Machine=$hostInfo; Volumes=$volumes; MemoryBudget=$budget}
 }
 $ready=Get-FeaReadiness
 $plan=[pscustomobject][ordered]@{
     Job=$JobName; Phase=$phase; Ready=$ready.Ready; Blockers=$ready.Blockers; Warnings=@($warn|Select-Object -Unique)
-    PlanSha256=$planDigest; InputSha256=$inputDigest; Plan=$contract; Resources=$ready; Journal=$journal
+    PlanSha256=$planDigest; InputSha256=$inputDigest; Plan=$contract; Resources=$ready; Journal=$journal; ResourceAdvice=$advice
 }
 if($PlanOnly){return $plan}
 if(!$legacy -and $ExpectedPlanSha256 -ine $planDigest){throw 'Plan hash mismatch. Review the current inputs, dependencies and launch settings before resubmitting.'}

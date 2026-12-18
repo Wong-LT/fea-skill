@@ -34,7 +34,7 @@
 
 ### 默认后台计算
 
-先估需求，再测硬件，默认中档。已有同源可靠数据时优先复用。确认包含计算的整体方案后，AI 自主决定是否需要隔离 Data Check。只要求提交一次或明确禁止检查时，不附加检查。
+[自适应资源分配](references/自适应资源分配.md)根据本机负载和可比作业的实测速度推荐下一轮核数。内存预算低档 30%、中档 60%（默认）、高档 80%，按启动前实际余量收紧。性能历史只在本机保存。确认包含计算的整体方案后，AI 自主决定是否需要隔离 Data Check。只要求提交一次或明确禁止检查时，不附加检查。
 
 **确认的是使用边界。** 方案写明允许执行的范围、累计费用、时间、预留空间和异常处理条件。可在独立副本简化非关键几何、先粗后细、按需验证。重算不设次数上限，每次都要有明确依据和预算。只有约定异常条件命中且复核作业归属时，才能自主受控停止。关键物理变更和超预算另行确认。
 
@@ -108,7 +108,7 @@ Prioritize leading domain research, primary data and applicable standards. Journ
 
 Estimate demand before fitting the run to the available machine. Reuse comparable measurements first. Once the user has approved an execution plan, the assistant can decide whether to run an isolated Data Check within the agreed scope. A plan-only request, an explicit prohibition or authorization for a single submission takes priority.
 
-The default resource mode balances responsiveness and efficiency, taking account of bottlenecks, license limits and current headroom. The assistant can simplify noncritical geometry in a copy and refine the mesh based on the initial solution. Retries require evidence, a specific improvement and sufficient budget. Controlled termination requires a pre-agreed trigger and verified job identity.
+The [adaptive resource guide](references/自适应资源分配.md) explains how host load and measured speedups from comparable runs guide the next CPU allocation. Low, Medium (default), and High cap the job memory budget at 30%, 60%, and 80% of physical RAM, subject to available headroom. Performance history stays on the local machine. The assistant can simplify noncritical geometry in a copy and refine the mesh based on the initial solution. Retries require evidence, a specific improvement and sufficient budget. Controlled termination requires a pre-agreed trigger and verified job identity.
 
 On Windows, use [Submit-Abaqus.ps1](scripts/Submit-Abaqus.ps1) with `-PlanOnly` to review dependencies and record a plan fingerprint before authorized execution. [Watch-Abaqus.ps1](scripts/Watch-Abaqus.ps1) tracks evidence, available resources and warnings. The optional [local resource guard](scripts/Guard-Abaqus.ps1) checks sustained limits and verifies job identity before an authorized stop. See the [launch guide](references/Abaqus提交与监控.md) for supported interfaces and limitations.
 

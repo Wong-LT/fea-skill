@@ -23,7 +23,7 @@ function Measure-FeaJobGroup {
     if(!$RootId){return}
     $p=Get-Process -Id $RootId -ErrorAction SilentlyContinue
     if(!$p -or $p.StartTime.ToUniversalTime().Ticks -ne $Launch.UtcTicks){return}
-    $all=Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,WorkingSetSize,KernelModeTime,UserModeTime -ErrorAction Stop
+    $all=Get-CimInstance Win32_Process -Property ProcessId,ParentProcessId,CreationDate,WorkingSetSize,KernelModeTime,UserModeTime,ReadTransferCount,WriteTransferCount -ErrorAction Stop
     $set=@{}
     foreach($i in $all){
         if($i.ProcessId -eq $RootId -and $i.CreationDate -and [math]::Abs(($i.CreationDate.ToUniversalTime()-$Launch.UtcDateTime).TotalMilliseconds) -lt 5){$set[$RootId]=$i}
@@ -37,9 +37,19 @@ function Measure-FeaJobGroup {
         }
     }while($count -lt $set.Count)
     if((Get-Process -Id $RootId -ErrorAction Stop).StartTime.ToUniversalTime().Ticks -ne $Launch.UtcTicks){return}
-    [double]$cpu=0;[long]$ws=0
-    foreach($i in $set.Values){$ws+=[long]$i.WorkingSetSize;$cpu+=([double]$i.KernelModeTime+[double]$i.UserModeTime)/1e7}
-    [pscustomobject]@{Pids=@($set.Keys);WorkingSetMiB=$ws/1MB;LiveCpuSeconds=$cpu}
+    $cpu=0.0
+    $ws=0.0
+    $io=0.0
+    foreach ($i in $set.Values) {
+        $ws+=$i.WorkingSetSize
+        $cpu+=([double]$i.KernelModeTime+[double]$i.UserModeTime)/1e7
+        if ($null -eq $i.ReadTransferCount -or $null -eq $i.WriteTransferCount) { $io=$null }
+        elseif ($null -ne $io) { $io+=[double]$i.ReadTransferCount+[double]$i.WriteTransferCount }
+    }
+    [pscustomobject]@{
+        Pids=@($set.Keys | Sort-Object); WorkingSetMiB=$ws/1MB
+        LiveCpuSeconds=$cpu; LiveIOBytes=$io
+    }
 }
 function Measure-FeaFolderGiB {
     param([string]$Path)

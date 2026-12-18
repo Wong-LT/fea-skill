@@ -51,7 +51,7 @@ $stopPath=Join-Path $Journal 'guard-stop.json'
 $sent=Test-Path -LiteralPath $stopPath
 $session=[guid]::NewGuid().ToString('N')
 $log=Join-Path $Journal "guard-$session.jsonl"
-$policy=[ordered]@{Plan=$ExpectedPlanSha256;Job=$job;HoldSeconds=$HoldSeconds;MaxGroupMiB=$MaxGroupMiB;MinFreeMiB=$MinFreeMiB;MinDiskGiB=$MinDiskGiB;MaxWorkGiB=$MaxWorkGiB;MaxScratchGiB=$MaxScratchGiB;BudgetSeconds=$BudgetSeconds;StopMarginSeconds=$StopMarginSeconds;AllowControlledStop=[bool]$AllowControlledStop;StartedAt=[DateTimeOffset]::UtcNow}
+$policy=[ordered]@{Plan=$ExpectedPlanSha256;Job=$job;StableSeconds=$StableSeconds;HoldSeconds=$HoldSeconds;MaxGroupMiB=$MaxGroupMiB;MinFreeMiB=$MinFreeMiB;MinDiskGiB=$MinDiskGiB;MaxWorkGiB=$MaxWorkGiB;MaxScratchGiB=$MaxScratchGiB;BudgetSeconds=$BudgetSeconds;StopMarginSeconds=$StopMarginSeconds;AllowControlledStop=[bool]$AllowControlledStop;StartedAt=[DateTimeOffset]::UtcNow}
 Write-FeaRecord (Join-Path $Journal "guard-$session.json") $policy
 $clock=@{};$elapsed=[Diagnostics.Stopwatch]::StartNew()
 $age0=([DateTimeOffset]::UtcNow-$start).TotalSeconds
@@ -73,8 +73,13 @@ function Get-GuardReading($row){
         Scratch=($MaxScratchGiB -and $null -ne $scratch -and $scratch -ge $MaxScratchGiB)
         Budget=($BudgetSeconds -and $age -ge $BudgetSeconds-$StopMarginSeconds-$HoldSeconds)}
     foreach($v in $row.Volumes){$checks["Disk_"+$v.Volume]=($MinDiskGiB -and $null -ne $v.FreeBytes -and $v.FreeBytes -lt $MinDiskGiB*1GB)}
+    # Adaptive headroom is advisory. Only explicitly authorized guard checks can stop a job.
+    $budget=$plan.Resources.MemoryBudget
+    if ($verified -and $budget -and $group.WorkingSetMiB -gt $budget.EffectiveMiB) {
+        $row.Warnings+=@('Observed working set exceeds the preview budget. Review actual headroom.')
+    }
     $warning=$row.Warnings.Count -gt 0 -or ($MaxGroupMiB -and $group.WorkingSetMiB -ge .8*$MaxGroupMiB) -or ($null -eq $free) -or ($null -eq $usage) -or ($null -eq $scratch)
-    [pscustomobject]@{Time=[DateTimeOffset]::UtcNow;Verified=$verified;AgeSeconds=$age;Group=$group;FreeMiB=$free;Volumes=$row.Volumes;WorkGiB=$usage;ScratchGiB=$scratch;Checks=$checks;Warning=$warning;Progress=$row.LastStatusLine;Accepted=$row.LastAcceptedStandardLine;Status=$row.Status;Messages=$row.Warnings}
+    [pscustomobject]@{Time=[DateTimeOffset]::UtcNow;Verified=$verified;AgeSeconds=$age;Group=$group;FreeMiB=$free;Volumes=$row.Volumes;WorkGiB=$usage;ScratchGiB=$scratch;Checks=$checks;Warning=$warning;HostLoad=$row.Machine.MeanProcessorLoadPercent;Progress=$row.LastStatusLine;Accepted=$row.LastAcceptedStandardLine;Status=$row.Status;Messages=$row.Warnings}
 }
 $peak=@{GroupMiB=$null;WorkGiB=$null;ScratchGiB=$null;MinAvailableMiB=$null}
 $last=''; $lastMove=0.0; $nextReview=0.0; $reviewing=$false
@@ -128,3 +133,8 @@ do {
     Start-Sleep -Seconds $d.NextSeconds
 } while($true)
 Write-FeaRecord (Join-Path $Journal "guard-$session-end.json") @{Status=$row.Status;LockPresent=$row.LockFilePresent;ExitCode=$row.LauncherExitCode;StopRequested=$sent;TargetVerified=$false;Observations=$log;SampleExtrema=$peak;ExplicitStepMemory=$row.ExplicitStepMemory}
+if ($plan.Plan.StudyKey -and $plan.Phase -eq 'Analysis') {
+    try {
+        $null=& (Join-Path $PSScriptRoot 'Save-FeaPerformance.ps1') -Journal $Journal -ExpectedPlanSha256 $ExpectedPlanSha256
+    } catch { Write-Warning "Performance summary deferred: $_" }
+}

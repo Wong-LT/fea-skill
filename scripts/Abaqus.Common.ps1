@@ -144,6 +144,7 @@ function Get-FeaResourceSnapshot {
     } catch { }
     [pscustomobject][ordered]@{
         Machine=[Environment]::MachineName; ObservedAt=[DateTimeOffset]::UtcNow.ToString('o')
+        ProcessorName=($processors.Name -join ', ')
         Cores=$cores; Threads=$threads; MeanProcessorLoadPercent=$avgLoad; TotalMemoryMiB=[math]::Floor($os.TotalVisibleMemorySize/1024)
         AvailableMemoryMiB=[math]::Floor($os.FreePhysicalMemory/1024); ActiveNative=$native
         AdapterInventoryRead=$adapterRead; DisplayAdapters=$adapters
