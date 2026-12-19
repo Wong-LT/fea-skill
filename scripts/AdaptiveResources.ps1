@@ -39,11 +39,39 @@ function Get-FeaResourceAdvice {
         $idle = [math]::Floor($Machine.Cores * (100-[double]$load) / 100)
         $limit = [math]::Min($physical,[int][math]::Max(1.0,$idle))
     }
-    $usable = @($History | Where-Object {
-        $_.Verified -is [bool] -and $_.Verified -and $_.Status -eq 'Completed' -and
-        $_.Solver -eq $Solver -and $_.Cpus -gt 0 -and
-        $_.Rate -gt 0 -and $_.Cpus -le $physical
+    # Compare rates within a single scope. Whole jobs and increments have different units.
+    $eligible = @($History | Where-Object {
+        $_.Solver -eq $Solver -and $_.Cpus -gt 0 -and $_.Rate -gt 0 -and $_.Cpus -le $physical
+    })
+    $usable = @($eligible | Where-Object {
+        !$_.SampleKind -and $_.Verified -is [bool] -and $_.Verified -and $_.Status -eq 'Completed'
     } | Sort-Object CompletedUtc -Descending)
+    $scope='WholeRun'
+    $intervalKey=$null
+    if (@($usable | Group-Object Cpus).Count -lt 2) {
+        $windows=@($eligible | Where-Object {
+            $_.SampleKind -eq 'Interval' -and $_.IntervalVerified -is [bool] -and $_.IntervalVerified -and
+            $_.Interval.Key -and $_.IntervalEvidence -and $_.PlanSha256 -and $_.ObservedCpus -eq $_.Cpus -and
+            $_.Interval.WorkUnits -eq $_.WorkUnits -and $_.Interval.ElapsedSeconds -eq $_.ElapsedSeconds -and
+            $_.ElapsedSeconds -gt 0 -and $_.WorkUnits -gt 0 -and
+            [math]::Abs($_.Rate - $_.WorkUnits/$_.ElapsedSeconds) -lt 1e-9
+        } | Sort-Object ObservedUtc -Descending)
+        # Prefer the broadest CPU comparison, then the largest matched sample and newest evidence.
+        $pairs=foreach ($window in ($windows | Group-Object { $_.Interval.Key })) {
+            $count=@($window.Group | Group-Object Cpus).Count
+            if ($count -ge 2) {
+                [pscustomobject]@{Key=$window.Name; Rows=$window.Group; Levels=$count
+                                  Units=$window.Group[0].WorkUnits; Latest=$window.Group[0].ObservedUtc}
+            }
+        }
+        $chosen=$pairs | Sort-Object Levels,Units,Latest -Descending | Select-Object -First 1
+        if ($chosen) {
+            $scope='Interval'
+            $intervalKey=$chosen.Key
+            $usable=@($chosen.Rows)
+        }
+    }
+    if (!$usable.Count) { $scope='NoComparableData' }
     $groups = @($usable | Group-Object Cpus | Sort-Object { [int]$_.Name })
     $reason = 'InitialEstimate'
     $gain = $null
@@ -114,6 +142,7 @@ function Get-FeaResourceAdvice {
     }
     [pscustomobject]@{
         Cpus=$selected; MemoryMB=[int][math]::Min([double]$memory,$Budget.EffectiveMiB)
+        ComparisonScope=$scope; IntervalKey=$intervalKey
         Budget=$Budget; Reason=$reason; GainPercent=$gain; ComparableRates=$rates
         PhysicalAndLicenseLimit=$physical; LoadAdjustedLimit=$limit; PeakMiB=$peak
         Review=$review
