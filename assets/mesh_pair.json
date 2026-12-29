@@ -1,0 +1,61 @@
+{
+  "case": "illustrative-strip-v1-same-material-load-path-and-output",
+  "element": "C3D8R",
+  "required_events": ["engaged"],
+  "probe_budget": 40,
+  "full_pair_cost": 120,
+  "stages": [
+    {"fraction": 0.1, "events": [], "representative": false, "cost": 7, "basis": "example minutes, gap open"},
+    {"fraction": 0.3, "events": ["engaged"], "representative": true, "cost": 24, "basis": "example minutes, established load path"},
+    {"fraction": 0.6, "events": ["engaged"], "representative": true, "cost": 52, "basis": "example minutes, same regime"}
+  ],
+  "refinement": 0.8,
+  "regions": {
+    "root": {"feature": "solid", "length": 20, "level": "medium", "protected": true},
+    "band": {"h": 1, "protected": true},
+    "web": {"h": 1, "flat": true, "protected": false},
+    "end": {"h": 1, "flat": true, "protected": false}
+  },
+  "interfaces": [
+    {"a": "root", "b": "band"},
+    {"a": "band", "b": "web"},
+    {"a": "web", "b": "end", "steps": 2, "span": 4}
+  ],
+  "probes": {
+    "stress": {"site": "root path x=0.5 mm, Mises", "at": 0.5, "region": "root", "unit": "MPa", "pct": 5, "zero_abs": 0.01, "abs_tol": 0.02},
+    "strain": {"site": "mid-band E11", "region": "band", "unit": "1", "pct": 5, "zero_abs": 1e-7, "abs_tol": 1e-6},
+    "web_S": {"site": "web section mean S11", "region": "web", "unit": "MPa", "pct": 5, "zero_abs": 0.01, "abs_tol": 0.02},
+    "end_S": {"site": "end section mean S11", "region": "end", "unit": "MPa", "pct": 5, "zero_abs": 0.01, "abs_tol": 0.02},
+    "U": {"site": "loaded reference U2", "region": "*", "unit": "mm", "pct": 2, "zero_abs": 1e-6, "abs_tol": 1e-5}
+  },
+  "comparable": true,
+  "global_refinement_verified": true,
+  "A": {
+    "source": "teaching A", "fraction": 0.3, "reached": true, "events": ["engaged"],
+    "case": "illustrative-strip-v1-same-material-load-path-and-output", "element": "C3D8R",
+    "mesh_ok": true, "physics_ok": true,
+    "sizes": {"root": 1, "band": 1, "web": 1, "end": 1},
+    "states": {"root": "closed", "band": "elastic", "web": "elastic", "end": "elastic"},
+    "values": {"stress": [[0,70],[1,90]], "strain": 0.00097, "web_S": 9.9, "end_S": 10.05, "U": 0.099}
+  },
+  "B": {
+    "source": "teaching B", "fraction": 0.3, "reached": true, "events": ["engaged"],
+    "case": "illustrative-strip-v1-same-material-load-path-and-output", "element": "C3D8R",
+    "mesh_ok": true, "physics_ok": true,
+    "sizes": {"root": 0.8, "band": 0.8, "web": 0.8, "end": 0.8},
+    "states": {"root": "closed", "band": "elastic", "web": "elastic", "end": "elastic"},
+    "values": {"stress": [[0,70],[0.5,100],[1,90]], "strain": 0.001, "web_S": 10, "end_S": 10, "U": 0.1}
+  },
+  "C": {
+    "source": "teaching C", "fraction": 0.3, "reached": true, "events": ["engaged"],
+    "case": "illustrative-strip-v1-same-material-load-path-and-output", "element": "C3D8R",
+    "mesh_ok": true, "physics_ok": true,
+    "sizes": {"root": 0.4, "band": 0.52, "web": 0.676, "end": 1},
+    "states": {"root": "closed", "band": "elastic", "web": "elastic", "end": "elastic"},
+    "values": {"stress": [[0,70],[0.5,102],[1,90]], "strain": 0.00101, "web_S": 10.1, "end_S": 10.02, "U": 0.1001}
+  },
+  "full": {
+    "source": "teaching C", "fraction": 1, "reached": true, "new_regions": [],
+    "balance_ok": true, "history_ok": true, "targets_ok": true, "resolution_ok": true
+  }
+}

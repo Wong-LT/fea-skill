@@ -227,6 +227,12 @@ if ($intervalMode) {
     $result.Termination=if ($window.ExternalStop) { 'ExternalRequest' } else { $outcome.Status }
     $result.StatusEvidence=$outcome.Evidence
 }
+if ($verified -and $plan.Solver -eq 'Standard') {
+    try {
+        $profileData=Read-FeaStandardProfile $root $job
+        if ($profileData) { $result.StandardProfile=$profileData }
+    } catch { Write-Warning "Optional Standard breakdown unavailable: $($_.Exception.Message)" }
+}
 if (!$Preview) {
     [void][IO.Directory]::CreateDirectory($folder)
     $temp=Join-Path $folder ([guid]::NewGuid().ToString('N')+'.tmp')

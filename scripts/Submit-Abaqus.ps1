@@ -37,7 +37,10 @@ param(
     [switch]$DataCheck,
     [string]$DataCheckDirectory,
     [switch]$PlanOnly,
-    [ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$ExpectedPlanSha256
+    [ValidatePattern('^[A-Fa-f0-9]{64}$')][string]$ExpectedPlanSha256,
+    [ValidateRange(0,1e15)][double]$TargetWorkUnits,
+    [string]$NativeEstimateDat,
+    [hashtable]$MeasuredCapacity=@{}
 )
 $ErrorActionPreference='Stop'
 if ($env:OS -ne 'Windows_NT') { throw 'This launcher requires Windows.' }
@@ -200,7 +203,17 @@ if($UserSubroutine){
 if ($StudyKey -and ($DataCheck -or $ctx.Restart)) {
     throw 'Use independently reviewed settings for diagnostics and restarts.'
 }
+if (($NativeEstimateDat -or $MeasuredCapacity.Count) -and (!$StudyKey -or $Solver -ne 'Standard')) {
+    throw 'Native scaling options require an adaptive Standard analysis.'
+}
 if ($StudyKey -and $PlanOnly) {
+    $estimate=$null
+    if ($NativeEstimateDat) {
+        $estimate=Get-FeaDatEstimate (Resolve-FeaPath $NativeEstimateDat $pwdPath)
+        if (!$estimate) { throw 'Check the target DAT memory table.' }
+        if (!$EstimatedMinimumMB) { $EstimatedMinimumMB=$estimate.MinimumMB }
+        if (!$EstimatedMinimizeIoMB) { $EstimatedMinimizeIoMB=$estimate.MinimizeIoMB }
+    }
     $machine=Get-FeaResourceSnapshot
     $budget=Get-FeaMemoryBudget $machine $ResourceTier $MemoryReserveMiB
     $folder=Get-FeaHistoryFolder $machine $Solver $StudyKey
@@ -211,14 +224,21 @@ if ($StudyKey -and $PlanOnly) {
         }
     })
     if (!$InitialCpus) {
-        $InitialCpus=if ($Cpus) { $Cpus } else { [math]::Max(1.0,[math]::Ceiling($machine.Cores/2)) }
+        $share=switch ($ResourceTier) { 'Low' {0.25} 'High' {0.75} default {0.5} }
+        $InitialCpus=if ($Cpus) { $Cpus } else { [math]::Max(1.0,[math]::Ceiling($machine.Cores*$share)) }
     }
     if (!$DemandMiB) { $DemandMiB=$MemoryMB }
     $advice=Get-FeaResourceAdvice $machine $budget $CpuLimit $InitialCpus $DemandMiB `
-        $EstimatedMinimumMB $EstimatedMinimizeIoMB $history $Solver
+        $EstimatedMinimumMB $EstimatedMinimizeIoMB $history $Solver $TargetWorkUnits $estimate $MeasuredCapacity
+    if ($advice.PriorScratchPeakGiB -gt $ScratchGiB) {
+        $warn.Add("Previous scratch peak $($advice.PriorScratchPeakGiB) GiB exceeds the current estimate. Recheck the scratch volume and reserve.")
+    }
     if (!$Cpus) { $Cpus=$advice.Cpus }
     if (!$MemoryMB) { $MemoryMB=$advice.MemoryMB }
     if (!$MemoryMB) { throw 'No memory available within the selected budget.' }
+    if ($advice.StandardMemory -and $MemoryMB -gt $advice.StandardMemory.SafeLimitMiB) {
+        $warn.Add('Fixed memory exceeds headroom inferred from previous process and host measurements.')
+    }
     foreach ($note in $advice.Review) { $warn.Add("Resource advice: $note") }
 }
 if ($Solver -eq 'Explicit') {

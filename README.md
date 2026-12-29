@@ -34,9 +34,9 @@
 
 ### 默认后台计算
 
-[自适应资源分配](references/自适应资源分配.md)根据本机负载和可比作业的实测速度推荐下一轮核数。内存预算低档 30%、中档 60%（默认）、高档 80%，按启动前实际余量收紧。性能历史只在本机保存。已中止作业的可比区间也可用于推荐核数，区间测速与整轮验收分别记录。确认包含计算的整体方案后，AI 自主决定是否需要隔离 Data Check。只要求提交一次或明确禁止检查时，不附加检查。
+[自适应资源分配](references/自适应资源分配.md)按实测速率、核时和机器余量推荐核数。Standard 结合减少写盘所需内存和进程开销选取预算，平台比较另计排队和收尾时间。内存预算低档 30%、中档 60%（默认）、高档 80%，按启动前实际余量收紧。[Standard 核数预测](references/自适应资源分配.md#standard-原生估算与核数预测)结合原生估算和同平台计时，列出候选核数的用时、核时及实测或预测标记。支持[超算回执离线比较](scripts/Get-FeaCorePlan.ps1)。性能历史只在本机保存。已中止作业的可比区间也可用于推荐核数，区间测速与整轮验收分别记录。确认包含计算的整体方案后，AI 自主决定是否需要隔离 Data Check。只要求提交一次或明确禁止检查时，不附加检查。
 
-**确认的是使用边界。** 方案写明允许执行的范围、累计费用、时间、预留空间和异常处理条件。可在独立副本简化非关键几何、先粗后细、按需验证。重算不设次数上限，每次都要有明确依据和预算。只有约定异常条件命中且复核作业归属时，才能自主受控停止。关键物理变更和超预算另行确认。
+**确认的是使用边界。** 方案写明允许执行的范围、累计费用、时间、预留空间和异常处理条件。可在独立副本简化非关键几何、进行同工况网格对照和全程复核。重算不设次数上限，每次都要有明确依据和预算。只有约定异常条件命中且复核作业归属时，才能自主受控停止。关键物理变更和超预算另行确认。
 
 Windows 本机通过[提交脚本](scripts/Submit-Abaqus.ps1)的 `-PlanOnly` 读取输入与依赖并生成计划指纹。核对方案并获准后才提交。支持工作目录环境文件、临时目录、并行选项、子程序和常见重启动。运行中用[观察脚本](scripts/Watch-Abaqus.ps1)查询启动器、日志、资源和告警。需要持续值守时使用[本地资源保护](scripts/Guard-Abaqus.ps1)。按授权设置持续阈值，同轮身份复验通过后方可发出一次受控停止请求。参数与边界见[提交与监控](references/Abaqus提交与监控.md)。
 
@@ -68,13 +68,13 @@ AI 按项目或版本维护作业记录。新项目按需用 `CURRENT_JOB.json` 
 - **有限元分析项目任务书**整理分析目的、对象、工况和判据。材料牌号已知时，AI 可查找相关物性，列出来源、单位和适用条件，并标明哪些取值待确认。[Markdown 模板](assets/FEA项目任务书.md) · [Word 模板](assets/FEA项目任务书.docx)
 - **求解前方案预览**列出建模假设、单元类型、网格、场与历史输出、验证计划、资源预算和授权范围。每个报告指标都关联到实际需要保存的数据。[Word 模板](assets/仿真方案预览.docx) · [Markdown 模板](assets/仿真方案预览.md) · [单元与输出示例](references/单元与输出设置.md)
 
-工程师可以直接说“先比较哪种方案更硬”或“判断位移是否超限”。AI 据此拟定各指标的首轮精度。报告末尾指出哪些位置值得加密、哪些区域可以尝试粗化、分别影响什么结果，以及重算可能花费的时间。确认的方案和预算内由模型自主安排有依据的补算。
+工程师可以直接说“先比较哪种方案更硬”或“判断位移是否超限”。AI 据此拟定各指标的首轮精度。在确认的预算内，AI 自主完成网格对照和必要的补算。报告直接给出结论、已完成的精度验证、耗时及仍影响判断的局限。
 
 [网格经验](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/experience/mesh/abaqus_cae经验.md)包含局部加密、粗细过渡、共享界面、扫掠和反复缺块案例。[比较和成本工具](references/批量比较与成本估算.md)用 Python 标准库辅助复算相邻级变化、独立参照偏差、参数敏感性及历史资源范围。算术核对不能替代对真实模型和结果的判断。
 
 ### 经验积累与公开贡献
 
-- [网格分级与迭代](references/网格分级与迭代.md)给出可调整的尺寸和加密参考值。完整任务先粗算再局部细算，不把空间分级当作三次整机计算。
+- [网格分级与迭代](references/网格分级与迭代.md)给出可调整的尺寸和加密参考值。初始网格按区域选粗、中、细。在有代表性且经济的部分载荷下做[双网格对照](references/部分载荷网格自适应.md)，用[离线算法](scripts/adaptive_mesh.py)判断局部加密、保持或回粗并协调过渡，再做全载复核。
 - [公开知识库](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/index.json)提供文献、材料、仿真经验与验证算例。另设独立私有库。AI 会[检索与收录](references/知识库与收录.md)，默认将新资料留在本地私有库。项目过程、独立经验和入库日志采用[三层记录](references/私有经验归档.md)，新结论关联来源，修订保留旧版。公共库只收审核后的提炼稿。
 - 完整任务结束后可自愿投稿。AI 先提炼和脱敏，再给出实际公开稿。未经明确同意不发送。公开 Issue 在提交时即可见，审核决定是否收录。维护者可用 GitHub 邮件通知接收 Gmail 提醒。见[操作与隐私边界](references/社区投稿与审核.md)。
 
@@ -108,7 +108,7 @@ Prioritize leading domain research, primary data and applicable standards. Journ
 
 Estimate demand before fitting the run to the available machine. Reuse comparable measurements first. Once the user has approved an execution plan, the assistant can decide whether to run an isolated Data Check within the agreed scope. A plan-only request, an explicit prohibition or authorization for a single submission takes priority.
 
-The [adaptive resource guide](references/自适应资源分配.md) explains how host load and measured speedups from comparable runs guide the next CPU allocation. Low, Medium (default), and High cap the job memory budget at 30%, 60%, and 80% of physical RAM, subject to available headroom. Performance history stays on the local machine. Matching solver intervals from unfinished runs can guide CPU selection. Full-run success and cost estimates still require verified completion. The assistant can simplify noncritical geometry in a copy and refine the mesh based on the initial solution. Retries require evidence, a specific improvement and sufficient budget. Controlled termination requires a pre-agreed trigger and verified job identity.
+The [adaptive resource guide](references/自适应资源分配.md) explains how host load and measured speedups from comparable runs guide the next CPU allocation. Low, Medium (default), and High cap the job memory budget at 30%, 60%, and 80% of physical RAM, subject to available headroom. CPU choices balance throughput and core-hours. Standard estimates account for process overhead and memory needed to reduce disk I/O. Platform comparisons separate solver time from waiting and other overhead. [Standard CPU planning](scripts/Get-FeaCorePlan.ps1) combines native estimates with measured throughput and reports elapsed time and core-hours for each candidate. It distinguishes measurements from projections and can compare cluster records offline. Performance history stays on the local machine. Matching solver intervals from unfinished runs can guide CPU selection. Full-run success and cost estimates still require verified completion. The assistant can simplify noncritical geometry in a copy and refine the mesh based on the initial solution. Retries require evidence, a specific improvement and sufficient budget. Controlled termination requires a pre-agreed trigger and verified job identity.
 
 On Windows, use [Submit-Abaqus.ps1](scripts/Submit-Abaqus.ps1) with `-PlanOnly` to review dependencies and record a plan fingerprint before authorized execution. [Watch-Abaqus.ps1](scripts/Watch-Abaqus.ps1) tracks evidence, available resources and warnings. The optional [local resource guard](scripts/Guard-Abaqus.ps1) checks sustained limits and verifies job identity before an authorized stop. See the [launch guide](references/Abaqus提交与监控.md) for supported interfaces and limitations.
 
@@ -140,7 +140,7 @@ The full workflow provides two editable planning documents before the solve. The
 - **FEA project specification.** Records the objective, geometry, operating conditions, and acceptance criteria. When a material grade is known, the skill can look up relevant properties and record their sources, units, and applicable conditions for review. [Markdown template](assets/FEA项目任务书.md) · [Word template](assets/FEA项目任务书.docx)
 - **Pre-solve plan.** Links engineering questions to model decisions, variables, validation criteria and resource estimates. [Word](assets/仿真方案预览.docx) · [Markdown](assets/仿真方案预览.md) · [Abaqus and Ansys Mechanical examples](references/单元与输出设置.md)
 
-An engineer can ask which design is stiffer or whether displacement exceeds a limit. The skill uses that intent to propose an initial accuracy target for each quantity of interest. The report identifies where refinement or coarsening could help, which results it may affect, and the expected cost of another run. The engineer chooses whether to rerun.
+An engineer can ask which design is stiffer or whether displacement exceeds a limit. The skill uses that intent to propose an initial accuracy target for each quantity of interest. Within the approved scope and budget, the agent compares two meshes at a representative partial load when this saves work. The [mesh planner](scripts/adaptive_mesh.py) identifies regions to refine, retain or coarsen and grades the transitions. The agent checks the adjusted mesh at the same load and over the full loading history. The report gives the decision, verification evidence, cost and remaining limitations.
 
 The [mesh notes](https://github.com/Wong-LT/fea-skill/blob/main/knowledge/experience/mesh/abaqus_cae经验.md) cover local refinement, transitions, shared interfaces and sweep meshing. The [study and cost utility](references/批量比较与成本估算.md) checks arithmetic for comparable results and historical usage. Engineering acceptance requires independent assessment of the underlying evidence.
 
